@@ -316,7 +316,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
   <div class="mgrid">
    <div class="metric"><span class="mk">Throughput</span><b id="mTp">0</b><small>events per second</small><svg class="spark" id="spTp" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
    <div class="metric"><span class="mk">Gold freshness</span><b id="mFr">0s</b><small>since last merge · alert above 3s</small><svg class="spark" id="spFr" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
-   <div class="metric"><span class="mk">Quality pass rate</span><b id="mDq">100%</b><small>valid, unique rows · alert below 85%</small><svg class="spark" id="spDq" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
+   <div class="metric"><span class="mk">Quality pass rate</span><b id="mDq">100%</b><small>valid, unique rows · 10s window · alert below 85%</small><svg class="spark" id="spDq" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
    <div class="metric"><span class="mk">Duplicates caught</span><b id="mDu">0</b><small>per second, by MERGE</small><svg class="spark" id="spDu" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
   </div>
   <div class="logs" id="obsLog" aria-live="polite"></div>
@@ -952,14 +952,15 @@ const H={tp:[],fr:[],dq:[],du:[]};let prev={in:SIM.cIn,dup:SIM.cDup,q:SIM.cQ,t:p
 const spark=(id,arr,color,max)=>{const n=arr.length;if(n<2)return;const m=max||Math.max(1,...arr);const pts=arr.map((v,i)=>`${(i/(n-1)*100).toFixed(1)},${(29-v/m*27).toFixed(1)}`).join(' ');
  $(id).innerHTML=`<polygon points="0,30 ${pts} 100,30" fill="${color}" fill-opacity=".14"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;};
 const logLine=(lvl,obj)=>{const d=document.createElement('div');d.className=lvl==='WARN'?'w':'i';d.textContent=`${new Date().toISOString().slice(11,19)} ${lvl} ${JSON.stringify(obj)}`;const L=$('obsLog');L.prepend(d);while(L.children.length>40)L.lastChild.remove();};
-let tickN=0;
+let tickN=0;const W10={i:[],b:[]};const t0=performance.now();
 const monitor=()=>{const now=performance.now(),dt=(now-prev.t)/1000||1;
  const tp=(SIM.cIn-prev.in)/dt,du=(SIM.cDup-prev.dup)/dt,inN=SIM.cIn-prev.in,badN=(SIM.cDup-prev.dup)+(SIM.cQ-prev.q);
- const dq=inN?Math.max(0,100*(1-badN/inN)):100;const fr=SIM.lastGold?(now-SIM.lastGold)/1000:0;
+ W10.i.push(inN);W10.b.push(badN);if(W10.i.length>10){W10.i.shift();W10.b.shift();}const si=W10.i.reduce((a,b)=>a+b,0),sb=W10.b.reduce((a,b)=>a+b,0);
+ const dq=si?Math.max(0,100*(1-sb/si)):100;const fr=SIM.lastGold?(now-SIM.lastGold)/1000:0;const warm=now-t0>8000;
  prev={in:SIM.cIn,dup:SIM.cDup,q:SIM.cQ,t:now};
  for(const [k,v] of [['tp',tp],['fr',fr],['dq',dq],['du',du]]){H[k].push(v);if(H[k].length>40)H[k].shift();}
  $('mTp').textContent=tp.toFixed(1);$('mFr').textContent=fr.toFixed(1)+'s';$('mDq').textContent=dq.toFixed(0)+'%';$('mDu').textContent=du.toFixed(1);
- const frBad=fr>3,dqBad=dq<85;
+ const frBad=warm&&fr>3,dqBad=warm&&dq<85;
  $('mFr').parentElement.classList.toggle('alert',frBad);$('mDq').parentElement.classList.toggle('alert',dqBad);
  spark('spTp',H.tp,'#2343e0');spark('spFr',H.fr,frBad?'#ff4b3a':'#7b45e8');spark('spDq',H.dq,dqBad?'#ff4b3a':'#0fa38c',100);spark('spDu',H.du,'#e3468a');
  const a=frBad?'Freshness SLO breached':dqBad?'Quality pass rate below 85%':SIM.leak?'Gold over-counting: MERGE disabled':'';
