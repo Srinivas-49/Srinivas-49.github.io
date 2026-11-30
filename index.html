@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinivasareddy Medagam · Data & AI Engineer</title>
+<meta name="description" content="Data & AI Engineer in the UK building governed Azure Databricks lakehouses, Spark streaming and CDC pipelines, and RAG retrieval. Interactive portfolio with live labs.">
+<meta property="og:title" content="Srinivasareddy Medagam · Data & AI Engineer">
+<meta property="og:description" content="Governed lakehouses that feed analytics, ML and GenAI. Azure Databricks, PySpark, Kafka, Delta Lake, RAG.">
+<meta property="og:url" content="https://srinivas-49.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, but vivid: a data and AI engineer's live platform, read by hiring managers and staff engineers
+   IDEA an engineering specification: a platform map you can inspect layer by layer, then design files per system
+   PICTURE interactive lakehouse map, sources to Bronze/Silver/Gold fanning to BI, ML and RAG; click a layer for its spec; a duplicate record caught into quarantine
+   COLOUR cobalt hero field; each layer its own colour (cobalt ingest, bronze, silver, gold, teal BI, violet ML, pink RAG); coral for failures
+   TYPE Hanken Grotesk 600 display + Hanken Grotesk text; JetBrains Mono for code and stack chips
+   LAYOUT title across the top; map two-thirds with spec panel one-third; phone stacks title, map, spec */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10142a);--ink:light-dark(#0f1430,#eef0fb);--mute:light-dark(#55597a,#a7accb);--plane:light-dark(#e3e7f7,#232a52);--plane2:light-dark(#f4f6fd,#161c3a);--rule:light-dark(#cfd4ea,#2f376a);--y:#ffc21a;--yk:#141414;--cob:#2343e0;--cobd:light-dark(#1a32b3,#0d1660);--br:#c46a2c;--si:#8e9bab;--go:#f0a90f;--bi:#0fa38c;--ml:#7b45e8;--rag:#e3468a;--hot:#ff4b3a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,62px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.intro{color:var(--mute);margin:10px 0 28px;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px max(5vw,16px)}
+nav b{font-weight:700;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 48px;align-items:end}
+.role{font-size:clamp(19px,2vw,22px);color:var(--mute);margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:2px;text-decoration:none;font:600 15px "Hanken Grotesk",sans-serif;background:transparent;color:inherit;cursor:pointer}
+.btn.y{background:var(--y);color:var(--yk);border-color:var(--y)}
+.btn:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.meta{font-size:14.5px;color:var(--mute);margin-top:10px}
+.map{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:28px;border:1px solid var(--rule);background:var(--plane2)}
+.fig{position:relative;height:clamp(340px,34vw,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13.5px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--plane2);stroke-width:4px}
+svg .sub{font-weight:400;fill:var(--mute);font-size:12.5px}
+svg .st{cursor:pointer}
+svg .st:hover .ring{stroke-width:4}
+.spec{border-left:1px solid var(--rule);padding:22px;background:var(--bg)}
+.spec .slab{font-size:14px;color:var(--mute);margin:14px 0 2px}
+.spec h3{font-size:24px}
+.spec p{font-size:15.5px;margin:0}
+.hint{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute);grid-column:1/-1}
+.hint i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--y);outline:1.5px solid var(--yk)}
+.picks{display:none;flex-wrap:wrap;gap:6px;padding:12px 16px;border-top:1px solid var(--rule);grid-column:1/-1}
+.picks button{min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.picks button[aria-pressed=true]{background:var(--y);color:var(--yk);border-color:var(--y)}
+.figs{background:var(--ink);color:var(--bg)}
+.figs .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.figs b{display:block;font-size:clamp(34px,4.4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.figs span{display:block;margin-top:10px;font-size:15px;opacity:.82;max-width:26ch}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.princ div{padding:20px 26px 20px 0;border-bottom:1px solid var(--rule)}
+.princ h3{font-size:18px;margin-bottom:8px}
+.princ p{font-size:15.5px;color:var(--mute);margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--ink)}
+.tabs a{padding:12px 18px;min-height:44px;text-decoration:none;font-weight:600;font-size:15.5px;color:var(--mute);border:1px solid transparent;border-bottom:0;margin-bottom:-2px}
+.tabs a[aria-current=true]{color:var(--ink);background:var(--bg);border-color:var(--ink);border-bottom:2px solid var(--bg)}
+.dossier{padding-top:26px}
+.dhead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px 48px;align-items:start}
+.status{display:inline-block;font-size:13.5px;padding:4px 10px;background:var(--plane);margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nums div{border-left:3px solid var(--ink);padding-left:10px}
+.nums b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:600;line-height:1.1}
+.nums span{font-size:13.5px;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:24px 0;padding:16px;background:var(--plane2);border:1px solid var(--rule)}
+.flow span{font:500 13.5px "JetBrains Mono",monospace;padding:8px 10px;background:var(--bg);border:1.5px solid var(--ink)}
+.flow span.q{background:var(--y);color:var(--yk);border-color:var(--yk)}
+.flow em{font-style:normal;padding:0 8px;color:var(--mute)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.k{font-size:14px;color:var(--mute);margin:0 0 4px}
+.dec{list-style:none;margin:0;padding:0}
+.dec li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.dec b{display:block;font-weight:600}
+.dec span{color:var(--mute);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{font:500 12.5px/1 "JetBrains Mono",monospace;padding:7px 9px;background:var(--plane);border-radius:2px}
+.more{display:inline-block;margin-top:14px;font-weight:600;min-height:44px;line-height:44px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);padding:10px 14px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:last-child,th:last-child{white-space:nowrap}
+.codebox{border:1px solid var(--rule);background:var(--plane2)}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--mute)}
+pre{margin:0;padding:18px;overflow-x:auto;font:13.5px/1.65 "JetBrains Mono",monospace}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 48px;align-items:start}
+.cgrid ul{margin:0;padding-left:18px}
+.cgrid li{margin-bottom:10px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px;border-top:2px solid var(--ink);padding-top:22px}
+.job .when{color:var(--mute);font-size:15px;margin-top:8px}
+ul.pts{margin:0;padding-left:18px}
+ul.pts li{margin-bottom:9px}
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.repo{display:block;padding:18px;border:1px solid var(--rule);text-decoration:none;background:var(--bg)}
+.repo:hover,.repo:focus-visible{border-color:var(--ink);outline:none}
+.repo h3{font-size:16.5px;overflow-wrap:anywhere}
+.repo p{font-size:15px;color:var(--mute);margin-top:8px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}
+.skills h3{font-size:17px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+.skills p{font-size:15.5px;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.list li span{color:var(--mute);font-size:15px;white-space:nowrap}
+.contact{background:var(--plane)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.labs{display:grid;gap:28px}
+.lab{border:1px solid var(--rule);background:var(--bg)}
+.lab>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;padding:20px 22px;border-bottom:1px solid var(--rule)}
+.lab>header p{color:var(--mute);margin:6px 0 0;font-size:15.5px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px;border-bottom:1px solid var(--rule);background:var(--plane2)}
+.ctrls .btn{min-height:42px;font-size:14.5px;padding:0 14px}
+.sinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.sink{padding:18px 22px;border-right:1px solid var(--rule)}
+.sink:last-child{border-right:0}
+.sink .k{margin:0}
+.sink b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sink small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.sink.bad b{text-decoration:underline 3px #d0021b;text-underline-offset:6px}
+.sink.ok b::after{content:" ✓";font-size:.6em}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.log{max-height:260px;overflow:auto;padding:8px 22px 14px;font:13.5px/1.5 "JetBrains Mono",monospace;border-right:1px solid var(--rule)}
+.log div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:6px 0;border-bottom:1px dashed var(--rule)}
+.log .tag{font-family:"Hanken Grotesk",sans-serif;font-size:13px;padding:1px 7px;background:var(--plane)}
+.log .tag.w{background:var(--y);color:var(--yk)}
+.state{padding:12px 22px 16px;font-size:15px}
+.state table{font-size:14px}
+.state td,.state th{padding:6px 10px 6px 0}
+.q{display:flex;flex-wrap:wrap;gap:10px;padding:16px 22px;border-bottom:1px solid var(--rule);background:var(--plane2);align-items:center}
+.q input[type=text]{flex:1 1 280px;min-height:46px;font:16px "Hanken Grotesk",sans-serif;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.q label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.q input[type=checkbox]{width:20px;height:20px;accent-color:#111}
+.presets{display:flex;flex-wrap:wrap;gap:6px;padding:12px 22px;border-bottom:1px solid var(--rule)}
+.presets button{min-height:38px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.rank{padding:14px 22px;border-right:1px solid var(--rule)}
+.rank:last-child{border-right:0}
+.rank ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.rank li{margin-bottom:4px}
+.rank code{font:500 13px "JetBrains Mono",monospace}
+.answer{padding:18px 22px}
+.answer blockquote{margin:8px 0 0;padding:12px 16px;border-left:4px solid var(--ink);background:var(--plane2);font-size:16px}
+.answer .abst{border-left-color:#111;background:var(--y);color:var(--yk)}
+.note{font-size:13.5px;color:var(--mute);padding:0 22px 16px;margin:0}
+.scale{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+.scale ul{margin:6px 0 0;padding-left:18px;columns:2;column-gap:40px}
+.scale li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:820px){.sinks,.ranks{grid-template-columns:minmax(0,1fr)}.sink,.rank{border-right:0;border-bottom:1px solid var(--rule)}.lgrid{grid-template-columns:minmax(0,1fr)}.log{border-right:0;border-bottom:1px solid var(--rule)}.scale ul{columns:1}}
+.hero{background:var(--cobd);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-30vw;right:-15vw;width:75vw;height:75vw;background:radial-gradient(circle,var(--cob) 0,transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-25vw;left:-20vw;width:55vw;height:55vw;background:radial-gradient(circle,color-mix(in srgb,var(--ml) 70%,transparent) 0,transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .role,.hero .meta{color:#c9d2ff}
+.hero .btn{border-color:#fff;color:#fff}
+.hero .btn.y{color:var(--yk);border-color:var(--y)}
+.hero .map{border:0;box-shadow:0 30px 60px -30px rgba(0,0,20,.6);color:var(--ink)}
+.console{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-top:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.ctr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctr div{padding:14px 18px;border-right:1px solid var(--rule)}
+.ctr b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.ctr span{font-size:13.5px;color:var(--mute)}
+.ctr i,.legend2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.ops{padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ops .btn{min-height:40px;font-size:14px;padding:0 12px;border-color:var(--ink);color:var(--ink)}
+.ops .btn[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.ops label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);min-height:40px}
+.ops input[type=range]{width:120px;accent-color:var(--cob)}
+.health{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 18px;border-top:1px solid var(--rule);font-size:14.5px;background:var(--plane2);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-weight:600;font-size:13.5px;background:var(--bi);color:#fff;transition:background .3s}
+.pill.bad{background:var(--hot)}
+.legend2{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute)}
+.figs{background:linear-gradient(100deg,var(--cob),var(--ml) 55%,var(--rag));color:#fff}
+.flow{position:relative;overflow:hidden}
+.flow::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-90px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--y) 50%,transparent),transparent);animation:sweep 3.2s linear infinite;pointer-events:none}
+@keyframes sweep{to{left:100%}}
+@keyframes pop{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.dossier>*{animation:pop .4s ease-out both}
+.dossier>*:nth-child(2){animation-delay:.08s}.dossier>*:nth-child(3){animation-delay:.16s}.dossier>*:nth-child(4){animation-delay:.24s}
+.princ div:nth-child(1){border-bottom:3px solid var(--cob)}.princ div:nth-child(2){border-bottom:3px solid var(--br)}.princ div:nth-child(3){border-bottom:3px solid var(--hot)}.princ div:nth-child(4){border-bottom:3px solid var(--bi)}.princ div:nth-child(5){border-bottom:3px solid var(--rag)}.princ div:nth-child(6){border-bottom:3px solid var(--go)}
+.tabs a[aria-current=true]{box-shadow:inset 0 4px 0 var(--cob)}
+.nums div:nth-child(1){border-left-color:var(--cob)}.nums div:nth-child(2){border-left-color:var(--rag)}.nums div:nth-child(3){border-left-color:var(--go)}
+.sink.bad b{text-decoration-color:var(--hot)!important;color:var(--hot)}
+.sink.ok b{color:var(--bi)}
+.ctrls .btn.y{background:var(--cob);border-color:var(--cob);color:#fff}
+.log .tag.w{background:var(--hot);color:#fff}
+.answer blockquote{border-left-color:var(--bi)}
+.answer .abst{background:color-mix(in srgb,var(--hot) 16%,var(--bg));border-left-color:var(--hot);color:var(--ink)}
+.q .btn.y{background:var(--cob);border-color:var(--cob);color:#fff}
+.repo{border-top:4px solid var(--cob)}
+.repo:nth-child(3n+2){border-top-color:var(--rag)}.repo:nth-child(3n+3){border-top-color:var(--go)}
+.skills div:nth-child(1) h3{border-color:var(--cob)}.skills div:nth-child(2) h3{border-color:var(--br)}.skills div:nth-child(3) h3{border-color:var(--bi)}.skills div:nth-child(4) h3{border-color:var(--rag)}.skills div:nth-child(5) h3{border-color:var(--hot)}.skills div:nth-child(6) h3{border-color:var(--go)}
+.skills h3{border-bottom-width:3px}
+.contact{background:linear-gradient(120deg,var(--cob),var(--ml));color:#fff}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn.y{color:var(--yk);border-color:var(--y)}
+.codebox pre .kw{color:var(--ml)}.codebox pre .st{color:var(--bi)}
+@media(max-width:820px){.console{grid-template-columns:minmax(0,1fr)}.ctr{grid-template-columns:repeat(2,minmax(0,1fr))}.ctr div{border-bottom:1px solid var(--rule)}}
+@media(prefers-reduced-motion:reduce){.flow::after,.dossier>*{animation:none}}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:900px){.figs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.princ,.repos,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}.spec{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:720px){.top,.job,.dhead,.dgrid,.cgrid,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.fig{height:500px}.picks{display:flex}}
+@media(max-width:600px){.princ,.repos,.skills{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Srinivasareddy Medagam</b><span class="links" style="display:contents"><a href="#platform">Platform</a><a href="#cases">Systems</a><a href="#labs">Labs</a><a href="#failures">Failure modes</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></div></nav>
+
+<header class="band hero" id="platform"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Governed lakehouses that feed analytics, ML and GenAI.</h1>
+   <p class="role">Data &amp; AI Engineer · Azure Databricks, Spark streaming, CDC, RAG</p>
+  </div>
+  <div>
+   <p>I design data platforms around one promise: every number and every retrieved passage can be traced, replayed and trusted. Batch and streaming pipelines that recover cleanly, reconcile to source, and serve BI, machine learning and retrieval-augmented generation from one governed layer.</p>
+   <div class="cta"><a class="btn y" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/srinivasareddy-medagam">LinkedIn</a><a class="btn" href="https://github.com/Srinivas-49">GitHub</a></div>
+   <p class="meta">United Kingdom · open to relocate anywhere in the UK</p>
+  </div>
+ </div>
+ <div class="map">
+  <div class="fig"><svg id="pipe" role="img" aria-label="Platform map: sources, ingest, Spark, Bronze, Silver and Gold layers, serving BI, ML and RAG, with duplicates diverted to quarantine"></svg></div>
+  <aside class="spec" id="spec" aria-live="polite"></aside>
+  <div class="picks" id="picks" aria-label="Choose a layer"></div>
+  <div class="console">
+   <div class="ctr">
+    <div><b id="cIn">0</b><span><i style="background:var(--cob)"></i>events ingested</span></div>
+    <div><b id="cGold">0</b><span><i style="background:var(--go)"></i>rows merged to Gold</span></div>
+    <div><b id="cDup">0</b><span><i style="background:var(--hot)"></i>duplicates caught</span></div>
+    <div><b id="cQ">0</b><span><i style="background:var(--br)"></i>invalid rows quarantined</span></div>
+   </div>
+   <div class="ops">
+    <button class="btn" type="button" id="opStorm" aria-pressed="false">Duplicate storm</button>
+    <button class="btn" type="button" id="opOut" aria-pressed="false">Source outage</button>
+    <button class="btn" type="button" id="opNaive" aria-pressed="false">Naive mode: no MERGE</button>
+    <label for="opSpeed">Speed <input type="range" id="opSpeed" min="0.4" max="3" step="0.1" value="1"></label>
+   </div>
+   <div class="health" aria-live="polite"><span id="hGold" class="pill">Gold matches source</span><span id="hCb" class="pill">Circuit breaker closed</span><span>Served: <b id="sBI">0</b> BI · <b id="sML">0</b> ML · <b id="sRAG">0</b> RAG</span><span class="legend2"><span><i style="background:var(--cob)"></i>raw</span><span><i style="background:var(--br)"></i>bronze</span><span><i style="background:var(--si)"></i>silver</span><span><i style="background:var(--go)"></i>gold</span><span><i style="background:var(--hot)"></i>duplicate or invalid</span></span></div>
+  </div>
+ </div>
+</div></header>
+
+<section class="band figs" aria-label="Key results"><div class="wrap grid">
+ <div><b>1.11M</b><span>order records validated before daily revenue reporting</span></div>
+ <div><b>100K</b><span>duplicates caught, plus 10K invalid rows quarantined</span></div>
+ <div><b>~2×</b><span>faster critical Spark job from execution-plan tuning</span></div>
+ <div><b>500K</b><span>row MERGE replayed with zero rows rewritten</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Design principles</h2>
+ <p class="intro">The rules I hold every pipeline to, whether it feeds a revenue report or a language model.</p>
+ <div class="princ" id="princList"></div>
+</div></section>
+
+<section class="band" id="cases" style="padding-top:0"><div class="wrap">
+ <h2>Systems I have built</h2>
+ <p class="intro">Four design files. Each covers the problem, the architecture, the decisions and their trade-offs, and how it was verified.</p>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div class="dossier" id="dossier"></div>
+</div></section>
+
+
+<section class="band" id="labs"><div class="wrap">
+ <h2>Labs: try the guarantees yourself</h2>
+ <p class="intro">Two small simulations that run in your browser. Break things on purpose and watch how the design responds.</p>
+ <div class="labs">
+  <article class="lab" id="replayLab">
+   <header><div><h3>Replay lab: naive append vs idempotent MERGE</h3><p>Orders stream in as change events. Inject the failures real pipelines see, and compare two sinks against the source of truth.</p></div><button class="btn" id="rReset" type="button">Reset</button></header>
+   <div class="ctrls">
+    <button class="btn y" type="button" data-a="new">New order</button>
+    <button class="btn" type="button" data-a="upd">Update an order</button>
+    <button class="btn" type="button" data-a="dup">Duplicate delivery</button>
+    <button class="btn" type="button" data-a="stale">Stale event arrives late</button>
+    <button class="btn" type="button" data-a="crash">Crash and replay last 3</button>
+   </div>
+   <div class="sinks">
+    <div class="sink"><p class="k">Source of truth (PostgreSQL)</p><b id="rSrc"></b><small id="rSrcN"></small></div>
+    <div class="sink" id="rNaiveBox"><p class="k">Naive append sink</p><b id="rNaive"></b><small id="rNaiveN"></small></div>
+    <div class="sink" id="rMergeBox"><p class="k">Idempotent MERGE sink</p><b id="rMerge"></b><small id="rMergeN"></small></div>
+   </div>
+   <div class="lgrid">
+    <div class="log" id="rLog" aria-live="polite"></div>
+    <div class="state"><p class="k">MERGE sink, current rows</p><div class="scroll"><table><thead><tr><th>Order</th><th>Amount</th><th>Version</th></tr></thead><tbody id="rRows"></tbody></table></div></div>
+   </div>
+  </article>
+
+  <article class="lab" id="ragLab">
+   <header><div><h3>Retrieval lab: hybrid search with permissions and abstention</h3><p>Ask a question of a small runbook corpus. See the lexical and vector rankings, the RRF fusion, and whether the system answers with a citation or abstains.</p></div></header>
+   <form class="q" id="qForm"><input type="text" id="qIn" aria-label="Question" value="What happens if a partner file fails validation?"><label><input type="checkbox" id="qHR"> Caller may read HR policy</label><button class="btn y" type="submit">Retrieve</button></form>
+   <div class="presets" id="presets"></div>
+   <div class="ranks">
+    <div class="rank"><p class="k">Lexical (BM25-style)</p><ol id="rkL"></ol></div>
+    <div class="rank"><p class="k">Vector (cosine)</p><ol id="rkV"></ol></div>
+    <div class="rank"><p class="k">Fused (RRF, k = 60)</p><ol id="rkF"></ol></div>
+   </div>
+   <div class="answer" id="ans" aria-live="polite"></div>
+   <p class="note">Demo corpus and scoring written for this page. Character-trigram vectors stand in for neural embeddings so it runs offline.</p>
+  </article>
+ </div>
+</div></section>
+
+<section class="band" id="failures" style="background:var(--plane2)"><div class="wrap">
+ <h2>What happens when things break</h2>
+ <p class="intro">Failure behaviour is designed and tested, not hoped for. Each row is a scenario exercised in a project's test suite or runbook.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Failure</th><th>Platform behaviour</th><th>System</th></tr></thead><tbody id="failRows"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap cgrid">
+ <div>
+  <h2 style="margin-bottom:14px">The pattern behind the replay guarantee</h2>
+  <ul>
+   <li>Deduplicate inside each micro-batch on a deterministic event ID.</li>
+   <li>MERGE on that ID, so a replayed batch matches existing rows instead of inserting them again.</li>
+   <li>Only newer events overwrite, so late or stale changes cannot roll a row backwards.</li>
+   <li>Checkpointed offsets mean a restart resumes from the last committed batch.</li>
+  </ul>
+  <p style="color:var(--mute);font-size:15px">A simplified illustration of the pattern used across the CDC and streaming systems.</p>
+ </div>
+ <div class="codebox">
+  <div class="codebar"><span>PySpark · Structured Streaming + Delta MERGE</span><button class="btn" id="copyCode" type="button" style="min-height:36px">Copy</button></div>
+<pre id="code">def upsert(batch_df, batch_id):
+    (batch_df
+        .dropDuplicates(["event_id"])
+        .createOrReplaceTempView("updates"))
+    batch_df.sparkSession.sql("""
+        MERGE INTO silver.orders AS t
+        USING updates AS s
+          ON t.event_id = s.event_id
+        WHEN MATCHED AND s.event_ts &gt; t.event_ts
+          THEN UPDATE SET *
+        WHEN NOT MATCHED THEN INSERT *
+    """)
+
+(spark.readStream.format("kafka")
+    .option("subscribe", "cdc.orders")
+    .load()
+    .select(from_json("value", schema).alias("e"))
+    .select("e.*")
+    .withWatermark("event_ts", "30 minutes")
+    .writeStream
+    .foreachBatch(upsert)
+    .option("checkpointLocation", "/chk/orders")
+    .start())</pre>
+ </div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:24px">Experience</h2>
+ <div class="job">
+  <div><h3>Data Engineer (internship)<br>Inference Labs</h3><p class="when">Jun 2023 – May 2024 · Bengaluru, India</p></div>
+  <div>
+   <p>Delivered PySpark and SQL transformations across a Delta Lake medallion architecture on Azure Databricks, producing daily revenue reporting under a morning SLA.</p>
+   <ul class="pts">
+    <li><b>Data quality at scale.</b> Validated 1.11M order records before they reached revenue reports, removing 100K duplicates (9.0%) and quarantining 10K invalid records (0.9%).</li>
+    <li><b>Trust and traceability.</b> Built schema validation, quarantine and source-to-target reconciliation so every rejected record traces back to its origin.</li>
+    <li><b>Performance.</b> Made a critical Spark job about 2× faster, roughly halving runtime and compute, through execution-plan analysis, broadcast joins, partitioning and Z-ORDER.</li>
+    <li><b>Operations and stakeholders.</b> Orchestrated pipelines with Azure Data Factory and Databricks Jobs, wrote failure runbooks, and turned analysts' reporting needs into dimensional models.</li>
+   </ul>
+   <div class="chips"><span>Azure Databricks</span><span>PySpark</span><span>Spark SQL</span><span>Delta Lake</span><span>Azure Data Factory</span><span>SQL</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="repos" style="background:var(--plane2)"><div class="wrap">
+ <h2 style="margin-bottom:24px">More on GitHub</h2>
+ <div class="repos" id="repoList"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2 style="margin-bottom:24px">Skills</h2>
+ <div class="skills" id="skillList"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+ <div><h2 style="margin-bottom:18px">Certifications</h2><ul class="list">
+  <li>Databricks Certified Associate Developer for Apache Spark <span>Databricks</span></li>
+  <li>Microsoft Certified: Azure AI Engineer Associate (AI-102) <span>Microsoft</span></li>
+  <li>IBM Data Science Professional Certificate <span>IBM</span></li></ul></div>
+ <div><h2 style="margin-bottom:18px">Education</h2><ul class="list">
+  <li>MSc Data Science, Distinction · Teesside University, UK <span>2024 – 2026</span></li>
+  <li>B.Tech Computer Science &amp; Engineering, CGPA 8.3/10 · Presidency University, India <span>2020 – 2024</span></li></ul></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <div><h2 style="margin-bottom:14px">Let's talk about your data platform.</h2><p>Open to Data Engineer and Data &amp; AI Engineer roles across the UK: Azure Databricks lakehouses, streaming and CDC, data quality, and AI-ready data for RAG.</p></div>
+ <div>
+  <p style="font-size:18px;font-weight:600;overflow-wrap:anywhere;margin-bottom:6px" id="mail">srinivasareddymedagam1234@gmail.com</p>
+  <div class="cta" style="margin-top:8px"><button class="btn y" id="copyBtn" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/srinivasareddy-medagam">LinkedIn</a><a class="btn" href="https://github.com/Srinivas-49">GitHub</a></div>
+ </div>
+</div></section>
+<footer><div class="wrap">Srinivasareddy Medagam · Data &amp; AI Engineer · United Kingdom</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+const st=[
+ {n:"Sources",s:"OLTP · APIs · files",d:"PostgreSQL operational tables, public research and healthcare APIs, and partner files.",g:"Bounded, cursor-bookmarked pulls with SHA-256 page manifests, so every record has provenance.",t:"PostgreSQL, Crossref, Europe PMC, OpenAlex, CMS, CDC, Census",p:"RAG platform, CareSync, E-Commerce CDC"},
+ {n:"Ingest",s:"CDC · Kafka · ADF",d:"Debezium captures row-level changes into Kafka; Event Hubs and metadata-driven Azure Data Factory handle streaming and batch.",g:"Offsets are committed only after the write succeeds, so a crash replays rather than loses data.",t:"Debezium, Kafka, Event Hubs, Azure Data Factory",p:"E-Commerce CDC, Mobility, CareSync"},
+ {n:"Spark",s:"streaming MERGE",d:"Spark Structured Streaming applies changes with event-time watermarks, deduplication and Delta MERGE keyed on deterministic IDs.",g:"Replaying the same input after a restart gives identical results: effectively-once.",t:"PySpark, Structured Streaming, Delta MERGE, checkpoints",p:"Mobility, E-Commerce CDC"},
+ {n:"Bronze",s:"raw, replayable",d:"Raw data lands append-only with load metadata, preserving history for backfill and audit.",g:"Schema evolution is handled without losing history; retries with the same run ID never duplicate.",t:"Delta Lake, Auto Loader, Unity Catalog volumes",p:"CareSync, Lakeflow ETL"},
+ {n:"Silver",s:"contracts · quality",d:"Cleansed, conformed tables behind data contracts and seven types of quality rule.",g:"Bad records quarantine, warn or fail the run; source-to-target reconciliation before publishing.",t:"Data contracts, quarantine, reconciliation, SCD Type 2",p:"Inference Labs, CareSync"},
+ {n:"Gold",s:"curated marts",d:"Contract-checked marts and star schemas, governed by Unity Catalog with lineage and role-based access.",g:"A circuit breaker holds the watermark and skips dependent Gold tables when a source fails.",t:"Star schema, semantic layer, Unity Catalog, managed identity",p:"CareSync, Inference Labs"},
+ {n:"BI",s:"semantic models",d:"Power BI models on Gold: constellation schemas, DAX measures and row-level security.",g:"One governed definition of each metric, delivered to the business every morning.",t:"Power BI, DAX, RLS, dimensional modelling",p:"Inference Labs revenue reporting, Power BI data model"},
+ {n:"ML",s:"features · MLflow",d:"Gold tables double as clean, point-in-time feature inputs for models.",g:"Features inherit the same contracts and lineage as reporting data.",t:"MLflow, SHAP, Python, Spark",p:"MSc Data Science, skills"},
+ {n:"RAG",s:"hybrid retrieval",d:"Chunked documents served through lexical and vector search fused by reciprocal rank fusion, scoped by a trusted source allowlist.",g:"Answers cite their sources or abstain; recall, reciprocal rank and leakage checks run in CI.",t:"Embeddings, vector search, RRF, Azure OpenAI, LangChain",p:"RAG platform, CareSync assistant"}
+];
+
+const princ=[
+ ["Correct by construction","Idempotent MERGE, deterministic keys and checkpointed offsets, so retries, restarts and replays give the same answer."],
+ ["Contracts at every boundary","Schema validation and data contracts at ingestion; reconciliation to source before anything is published."],
+ ["Fail safe, not silent","Quarantine, circuit breakers and held watermarks turn a bad source into a partial run, never a wrong number."],
+ ["Governed by default","Unity Catalog access and lineage, managed identities instead of secrets, PII masking and audit trails."],
+ ["AI-ready data","Provenance on every record, chunking and hybrid retrieval, and retrieval quality measured before a model sees it."],
+ ["Measured, then tuned","Performance work starts from the Spark execution plan and ends with before-and-after numbers."]
+];
+
+const cases=[
+ {id:"case-rag",sc:["Move to a managed vector index (Databricks Vector Search or Azure AI Search) with Unity Catalog permissions enforced at query time","Incremental re-embedding from the Delta change data feed instead of full rebuilds","Online evaluation: sampled answers scored by an LLM judge and checked against human-labelled sets","Per-tenant allowlists issued by the identity provider, not by the caller"],tab:"RAG platform",t:"Metadata-Driven AI & Retrieval Platform",st:"Tested proof of concept",
+  s:"A retrieval layer for GenAI built the way a data engineer builds pipelines: provenance on every record, permission scoping, and retrieval quality measured rather than assumed.",
+  n:[["Hybrid","lexical + vector, RRF"],["Cited","answers, or abstains"],["CI","retrieval evaluation"]],
+  f:["Crossref · Europe PMC · OpenAlex","Bronze","Silver · DOI dedup","Gold","Chunks","Hybrid search","Cited answer"],
+  p:"GenAI answers are only as trustworthy as the data and retrieval underneath. Research metadata had to arrive with provenance, be deduplicated by DOI, and be served to retrieval that cites its sources and abstains when the evidence is not there.",
+  dz:"Bounded ingestion with cursor bookmarks and SHA-256 page manifests lands in a Databricks Delta medallion pipeline. Documents are chunked and retrieved through lexical and embedding-vector search, fused with reciprocal rank fusion and filtered by a trusted source allowlist. Retrieval is evaluated offline with recall, reciprocal rank, negative queries and access-scope leakage checks, and CI publishes the results.",
+  dec:[["Hybrid retrieval over pure vector search","Lexical matching catches exact identifiers and terms that embeddings blur; RRF combines both without tuning score scales."],["Abstain rather than guess","Extractive, source-cited answers make every claim checkable; no supporting passage means no answer."],["Metadata, not bulk full text","Only open, attributable records are ingested, keeping licensing and provenance clean."],["Provider-independent core","Azure OpenAI, Azure AI Search and LangChain sit behind optional adapters, so evaluation runs offline and free."]],
+  k:["RAG","Embeddings","Vector search","RRF","Databricks","Delta Lake","Azure OpenAI","LangChain","pytest","GitHub Actions"],
+  l:"https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform",lt:"View repository"},
+ {id:"case-cdc",sc:["Partition Kafka topics by order ID to keep per-key ordering under parallel consumers","Schema registry with compatibility checks so producers cannot break the lakehouse","Liquid clustering on hot Delta tables and auto-compaction for small files","Self-service dead-letter replay tooling with an audit trail"],tab:"E-Commerce CDC",t:"E-Commerce CDC Lakehouse",st:"Private repository · walkthrough on request",
+  s:"Change data capture from PostgreSQL into Delta Lake, built so retries and replays can never double-count an order.",
+  n:[["5","CDC domains"],["48","API and contract tests"],["8","failure scenarios"]],
+  f:["PostgreSQL","Debezium","Kafka","PySpark MERGE","Delta Lake","Analytics"],
+  p:"Orders, items, payments, customers and inventory change constantly. Analytics needed them in near real time without corrupting totals when jobs crash, restart or replay, or when a customer double-submits a checkout.",
+  dz:"Debezium streams row-level changes into Kafka. PySpark applies them to Delta Lake with offset tracking and idempotent MERGE. A FastAPI checkout uses row locks and idempotency keys. Terraform, Docker and Airflow define deployment, and error records route to monitoring, observability and AI-assisted triage.",
+  dec:[["Log-based CDC over polling","Debezium reads the write-ahead log, capturing deletes and every intermediate change without load on the source."],["Idempotency at two layers","Keys in the API stop duplicate requests; MERGE in the lakehouse stops duplicate events. Either alone leaves a gap."],["Failure scenarios as tests","Crash and restart, stale events and rollback are scripted tests, not manual checks."]],
+  k:["PostgreSQL","Debezium","Kafka","PySpark","Delta Lake","FastAPI","Airflow","Terraform","Docker"],
+  l:"https://github.com/Srinivas-49",lt:"GitHub profile"},
+ {id:"case-caresync",sc:["Promote dev to test to prod with Databricks Asset Bundles and CI gates","Freshness and quality SLAs per source with alerting into on-call","Lakeflow expectations for declarative quality rules on high-volume tables","Cost attribution per source from job and cluster tags"],tab:"CareSync",t:"CareSync Metadata-Driven Lakehouse",st:"Public repository",
+  s:"One generic pipeline for healthcare data: every table is defined as metadata, so onboarding a source is a config entry, not new code.",
+  n:[["500K","row MERGE, replay writes 0"],["7","quality rule types"],["0","secrets in source control"]],
+  f:["Healthcare sources","ADF metadata","Bronze","Silver · rules","Gold marts","Power BI · RAG"],
+  p:"Healthcare sources needed reliable, governed ingestion that a small team could extend without table-specific code, with failures contained and replays safe.",
+  dz:"Azure Data Factory drives metadata-driven ingestion into a Databricks medallion lakehouse with four load strategies (FULL, APPEND, MERGE, SCD2), contract-checked Gold marts and seven data-quality rule types. Unity Catalog governs access and lineage, managed identity keeps secrets out of code, and a RAG assistant on Azure OpenAI answers questions with cited sources.",
+  dec:[["Metadata over code","A control table defines each source, load strategy and rule set; one pipeline serves them all."],["Circuit breaker per source","A failing source holds its watermark and skips dependent Gold, so the run is partial, never wrong."],["Managed identity","No credentials in source control or notebooks; access is granted to the workload, not a key."]],
+  k:["Azure Data Factory","Azure Databricks","Unity Catalog","Delta Lake","SCD2","Managed identity","Azure OpenAI"],
+  l:"https://github.com/Srinivas-49/caresync-metadata-driven-lakehouse",lt:"View repository"},
+ {id:"case-mobility",sc:["RocksDB state store and autoscaling for higher event rates","Scheduled reprocessing job that folds the late-events table back into closed windows","Stream-to-stream joins with bounded state for trip and payment events","Latency SLOs with end-to-end lag monitoring from Kafka offsets"],tab:"Mobility streaming",t:"Real-Time Mobility Analytics",st:"Portfolio project",
+  s:"Streaming demand analytics on replayed NYC taxi trips, engineered for correctness under real-world event disorder.",
+  n:[["15 min","demand windows"],["73","automated tests"],["89%","Python coverage"]],
+  f:["Trip events","Kafka · Event Hubs","Structured Streaming","Watermark + dedup","Delta MERGE","Demand windows"],
+  p:"Trip events arrive duplicated, out of order and late. Demand windows must stay correct, and a restart must not change the answer.",
+  dz:"Kafka and Event Hubs ingestion with checkpointed offsets and deterministic event IDs. Spark Structured Streaming on Azure Databricks computes 15-minute windows with event-time watermarking and deduplication, writing through Delta MERGE keyed on event IDs.",
+  dec:[["Event time, not processing time","Windows reflect when trips happened, so late data lands in the right window."],["Bounded lateness","A watermark caps state size; events beyond it are tracked rather than silently changing old results."],["Deterministic IDs","IDs derived from event content make duplicates detectable across restarts."]],
+  k:["Kafka","Event Hubs","Structured Streaming","Azure Databricks","Delta Lake","pytest"],
+  l:"https://github.com/Srinivas-49",lt:"GitHub profile"}
+];
+
+const fails=[
+ ["Same batch replayed after a crash","MERGE on deterministic IDs matches existing rows; a 500K-row replay writes zero rows.","CareSync"],
+ ["Retry with the same run ID","No duplication in Bronze or Silver; the second attempt is audited.","CareSync"],
+ ["Partner file fails validation","Circuit breaker fails that table, holds its watermark, skips dependent Gold; run marked partial.","CareSync"],
+ ["Corrected file arrives with a new column","Schema evolves and history is preserved.","CareSync"],
+ ["Pipeline crashes and restarts","Resumes from checkpointed offsets; results identical to an uninterrupted run.","Mobility, CDC"],
+ ["Stale or out-of-order change event","Only newer events update a row; late events land in the correct event-time window.","CDC, Mobility"],
+ ["Customer double-submits checkout","Idempotency key and row lock reject the duplicate; stock and orders stay correct.","E-Commerce CDC"],
+ ["Duplicate and invalid source records","Deduplicated and quarantined before reporting: 100K duplicates and 10K invalid rows in production data.","Inference Labs"],
+ ["Query outside permitted sources","Allowlist filters retrieval; leakage checks run in CI.","RAG platform"],
+ ["No supporting evidence for a question","The system abstains instead of generating an answer.","RAG platform"]
+];
+
+const repos=[
+ ["databricks-lakeflow-medallion-etl","Lakeflow Spark Declarative Pipelines with Auto Loader, SCD Type 1 and 2, and event-driven workflows on Azure Databricks.","https://github.com/Srinivas-49/databricks-lakeflow-medallion-etl"],
+ ["uber_-streaming_project_azure","Event Hubs streaming into a Databricks lakehouse alongside metadata-driven ADF batch ingestion, with CI and data-quality tests.","https://github.com/Srinivas-49/uber_-streaming_project_azure"],
+ ["distributed-streaming-analytics-platform","Replay-safe event processor: transactional deduplication, dead-letter table, offsets committed after the database transaction.","https://github.com/Srinivas-49/distributed-streaming-analytics-platform"],
+ ["Spotify-End_to_End-Azure-Data-Engineering","End-to-end Azure data engineering pipeline across ADF, Databricks and Delta Lake.","https://github.com/Srinivas-49/Spotify-End_to_End-Azure-Data-Engineering"],
+ ["sql-data-warehouse-project","SQL Server warehouse with Bronze, Silver and Gold layers, stored-procedure ETL and dimensional models from CRM and ERP data.","https://github.com/Srinivas-49/sql-data-warehouse-project"],
+ ["powerbi-sales-data-model","Power BI constellation schema from 21 raw Excel sheets, with row-level security and DAX measures.","https://github.com/Srinivas-49/powerbi-sales-data-model"]
+];
+
+const skills=[
+ ["Processing and streaming","Apache Spark, PySpark, Spark SQL, Structured Streaming, Kafka, Debezium (CDC), Event Hubs"],
+ ["Lakehouse and modelling","Delta Lake, Lakeflow / Delta Live Tables, medallion architecture, star schema, SCD Type 2, semantic layers"],
+ ["Azure platform","Azure Databricks, Azure Data Factory, Microsoft Fabric, Synapse, ADLS Gen2, Unity Catalog, Key Vault, managed identity"],
+ ["AI, ML and GenAI","RAG, embeddings, vector and hybrid search, reciprocal rank fusion, retrieval evaluation, Azure OpenAI, Azure AI Search, LangChain, MLflow, SHAP"],
+ ["Reliability and governance","Idempotent processing, data contracts, reconciliation, quarantine, circuit breakers, backfill and replay, lineage, RBAC, PII masking"],
+ ["Engineering practice","Python, SQL, T-SQL, execution-plan tuning, Z-ORDER, Docker, Terraform, Asset Bundles, CI/CD, pytest, Airflow, Power BI"]
+];
+
+$('princList').innerHTML=princ.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
+$('failRows').innerHTML=fails.map(f=>`<tr><td data-l="Failure"><b style="font-weight:600">${esc(f[0])}</b></td><td data-l="Platform behaviour">${esc(f[1])}</td><td data-l="System">${esc(f[2])}</td></tr>`).join('');
+$('repoList').innerHTML=repos.map(r=>`<a class="repo" href="${esc(r[2])}"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></a>`).join('');
+$('skillList').innerHTML=skills.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+
+$('tabs').innerHTML=cases.map(c=>`<a href="#${c.id}" role="tab" data-id="${c.id}">${esc(c.tab)}</a>`).join('');
+const showCase=(id,scroll)=>{
+ const c=cases.find(x=>x.id===id)||cases[0];
+ document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.id===c.id;a.setAttribute('aria-current',on);a.setAttribute('aria-selected',on);});
+ const flow=c.f.map(x=>`<span>${esc(x)}</span>`).join('<em>→</em>');
+ $('dossier').innerHTML=`<div class="dhead"><div><h3 style="font-size:clamp(24px,2.6vw,30px)">${esc(c.t)}</h3><p style="margin-top:10px">${esc(c.s)}</p><span class="status">${esc(c.st)}</span></div><div class="nums">${c.n.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>
+ <div class="flow" aria-label="Architecture">${flow}</div>
+ <div class="dgrid"><div><p class="k">Problem</p><p>${esc(c.p)}</p><p class="k" style="margin-top:16px">Architecture</p><p>${esc(c.dz)}</p><div class="chips">${c.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div><a class="more" href="${esc(c.l)}">${esc(c.lt)}</a></div>
+ <div><p class="k">Key decisions and trade-offs</p><ul class="dec">${c.dec.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('')}</ul></div></div><div class="scale"><p class="k">At 10× scale, I would</p><ul>${c.sc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ if(scroll)$('cases').scrollIntoView();
+};
+const route=()=>{const h=location.hash.slice(1);if(cases.some(c=>c.id===h))showCase(h,true);};
+window.addEventListener('hashchange',route);
+showCase(cases.some(c=>c.id===location.hash.slice(1))?location.hash.slice(1):cases[0].id,false);
+if(cases.some(c=>c.id===location.hash.slice(1)))setTimeout(()=>$('cases').scrollIntoView(),50);
+
+let sel=2;
+const COL=['#2343e0','#2343e0','#2343e0','#c46a2c','#8e9bab','#f0a90f','#0fa38c','#7b45e8','#e3468a'];
+const HOT='#ff4b3a';
+const renderSpec=()=>{const s=st[sel];$('spec').innerHTML=`<p class="slab" style="color:${COL[sel]};font-weight:600">Layer ${sel+1} of ${st.length}</p><h3>${esc(s.n)}</h3><p style="margin-top:8px">${esc(s.d)}</p><p class="slab">Guarantee</p><p>${esc(s.g)}</p><p class="slab">Tools</p><p>${esc(s.t)}</p><p class="slab">Proven in</p><p>${esc(s.p)}</p>`;
+ $('spec').style.borderTop=`5px solid ${COL[sel]}`;
+ document.querySelectorAll('#picks button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));draw();};
+$('picks').innerHTML=st.map((s,i)=>`<button type="button" data-i="${i}">${esc(s.n)}</button>`).join('');
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;renderSpec();}});
+
+const svg=$('pipe');let geo=null;
+const SIM={parts:[],acc:0,storm:0,outage:0,naive:false,speed:1,cIn:0,cGold:0,cDup:0,cQ:0,leak:0,served:[0,0,0],pulse:[0,0,0,0,0,0,0,0,0],rr:0};
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const vert=W<620;const r=vert?12:17;let pts,eps,qy,h='';
+ if(vert){const top=28,bot=H-90;pts=[0,1,2,3,4,5].map(i=>({x:W*0.3,y:top+(bot-top)*i/5}));eps=[0,1,2].map(i=>({x:W*(0.2+0.3*i),y:H-34}));qy=0;}
+ else{const L=54,R=W-160;const y=H*0.44;pts=[0,1,2,3,4,5].map(i=>({x:L+(R-70-L)*i/5,y}));eps=[0,1,2].map(i=>({x:R,y:H*(0.16+0.29*i)}));qy=H*0.86;}
+ const qbox=vert?{x:W*0.62,y:pts[2].y-14,w:W*0.34,h:pts[4].y-pts[2].y+28}:{x:pts[2].x-30,y:qy-16,w:pts[4].x-pts[2].x+60,h:32};
+ const z=vert?{x:10,y:pts[3].y-22,w:W*0.5,h:pts[5].y-pts[3].y+44}:{x:pts[3].x-40,y:14,w:pts[5].x-pts[3].x+80,h:H*0.72};
+ h+=`<defs><linearGradient id="lake" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c46a2c" stop-opacity=".16"/><stop offset=".5" stop-color="#8e9bab" stop-opacity=".18"/><stop offset="1" stop-color="#f0a90f" stop-opacity=".2"/></linearGradient></defs>`;
+ h+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="url(#lake)"/><text x="${z.x+10}" y="${z.y+20}" class="sub">Delta Lake · Unity Catalog</text>`;
+ for(let i=0;i<5;i++)h+=`<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[i+1].x}" y2="${pts[i+1].y}" stroke="${COL[i+1]}" stroke-width="4" stroke-linecap="round"/>`;
+ const g=pts[5];
+ eps.forEach((e,k)=>{h+=vert?`<path d="M${g.x} ${g.y} C ${g.x} ${g.y+30}, ${e.x} ${e.y-40}, ${e.x} ${e.y}" stroke="${COL[6+k]}" stroke-width="3" fill="none"/>`:`<path d="M${g.x} ${g.y} C ${g.x+50} ${g.y}, ${e.x-60} ${e.y}, ${e.x} ${e.y}" stroke="${COL[6+k]}" stroke-width="3" fill="none"/>`;});
+ h+=`<rect x="${qbox.x}" y="${qbox.y}" width="${qbox.w}" height="${qbox.h}" rx="8" fill="${HOT}" fill-opacity=".12" stroke="${HOT}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${qbox.x+qbox.w/2}" y="${vert?qbox.y+qbox.h/2+5:qbox.y+qbox.h/2+5}" text-anchor="middle" style="fill:${HOT}">Quarantine</text>`;
+ const all=pts.concat(eps);
+ all.forEach((p,i)=>{const on=i===sel,isE=i>5,c=COL[i];
+  h+=`<g class="st" data-i="${i}" tabindex="0" role="button" aria-label="${esc(st[i].n)}"><circle id="halo${i}" cx="${p.x}" cy="${p.y}" r="${r+6}" fill="${c}" fill-opacity="${on?.28:0}"/>`;
+  h+=isE?`<rect class="ring" x="${p.x-r}" y="${p.y-r}" width="${2*r}" height="${2*r}" rx="5" fill="${c}" stroke="${on?'#ffc21a':c}" stroke-width="${on?4:2}"/>`:`<circle class="ring" id="ring${i}" cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="${on?5:3}"/><circle cx="${p.x}" cy="${p.y}" r="${r*0.42}" fill="${c}"/>`;
+  h+=`<circle cx="${p.x}" cy="${p.y}" r="${r+12}" fill="transparent"/>`;
+  if(vert)h+=isE?`<text x="${p.x}" y="${p.y+r+18}" text-anchor="middle">${st[i].n}</text>`:`<text x="${p.x+r+10}" y="${p.y+5}">${st[i].n}</text>`;
+  else if(isE)h+=`<text x="${p.x+r+10}" y="${p.y-2}">${st[i].n}</text><text x="${p.x+r+10}" y="${p.y+15}" class="sub">${W>=760?st[i].s:''}</text>`;
+  else{const up=i%2===0;h+=`<text x="${p.x}" y="${up?p.y-r-14:p.y+r+22}" text-anchor="middle">${st[i].n}</text>`;if(W>=760)h+=`<text x="${p.x}" y="${up?p.y-r-30:p.y+r+38}" text-anchor="middle" class="sub">${st[i].s}</text>`;}
+  h+=`</g>`;});
+ h+=`<g id="tok" pointer-events="none"></g>`;svg.innerHTML=h;geo={pts,eps,qbox,vert,r};
+};
+svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g){sel=+g.dataset.i;renderSpec();}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=+g.dataset.i;renderSpec();setTimeout(()=>{const n=svg.querySelector(`.st[data-i="${sel}"]`);n&&n.focus();},0);}});
+const ro=new ResizeObserver(draw);ro.observe(svg);renderSpec();
+
+/* simulation */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const along=t=>{const p=geo.pts,seg=5*Math.min(t,1),i=Math.min(4,Math.floor(seg)),f=seg-i;return [lerp(p[i].x,p[i+1].x,f),lerp(p[i].y,p[i+1].y,f)];};
+const bez=(a,c1,c2,b,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*c1+3*u*t*t*c2+t*t*t*b;};
+const branch=(k,t)=>{const g=geo.pts[5],e=geo.eps[k];return geo.vert?[bez(g.x,g.x,e.x,e.x,t),bez(g.y,g.y+30,e.y-40,e.y,t)]:[bez(g.x,g.x+50,e.x-60,e.x,t),bez(g.y,g.y,e.y,e.y,t)];};
+const colAt=t=>t<0.6?COL[0]:t<0.8?COL[3]:t<1?COL[4]:COL[5];
+const spawn=()=>{const roll=Math.random();const dupP=SIM.storm>0?0.45:0.06;
+ const kind=roll<dupP?'dup':roll<dupP+0.05?'bad':'ok';SIM.parts.push({t:0,kind,phase:'main',k:SIM.rr++%3,d:0});SIM.cIn++;};
+const step=dt=>{
+ const v=0.17*SIM.speed;
+ if(SIM.outage<=0){SIM.acc+=dt*3.2*SIM.speed;while(SIM.acc>1){SIM.acc--;spawn();}}
+ SIM.storm=Math.max(0,SIM.storm-dt);SIM.outage=Math.max(0,SIM.outage-dt);
+ for(const p of SIM.parts){
+  if(p.phase==='main'){p.t+=v*dt;
+   if(p.kind==='dup'&&!SIM.naive&&p.t>=0.4){p.phase='q';p.d=0;p.from=along(0.4);SIM.cDup++;SIM.pulse[2]=1;}
+   else if(p.kind==='bad'&&p.t>=0.8){p.phase='q';p.d=0;p.from=along(0.8);SIM.cQ++;SIM.pulse[4]=1;}
+   else if(p.t>=1){if(SIM.outage>0){p.hold=true;p.t=1;}else{p.phase='br';p.d=0;SIM.cGold++;if(p.kind==='dup')SIM.leak++;SIM.pulse[5]=1;}}}
+  else if(p.phase==='br'){p.d+=dt*0.9*SIM.speed;if(p.d>=1){p.done=true;SIM.served[p.k]++;SIM.pulse[6+p.k]=1;}}
+  else if(p.phase==='q'){p.d+=dt*1.4*SIM.speed;if(p.d>=1)p.done=true;}
+ }
+ SIM.parts=SIM.parts.filter(p=>!p.done).slice(-90);
+ for(let i=0;i<9;i++)SIM.pulse[i]=Math.max(0,SIM.pulse[i]-dt*2.2);
+};
+const paint=()=>{
+ const el=$('tok');if(!el||!geo)return;let h='';const q=geo.qbox;
+ for(const p of SIM.parts){let x,y,c,r=5.5;
+  if(p.phase==='main'){[x,y]=along(p.t);c=p.kind==='dup'&&(p.t>0.4||SIM.naive)?HOT:p.kind==='bad'&&p.t>0.6?HOT:colAt(p.t);if(p.kind==='dup')r=6.5;}
+  else if(p.phase==='br'){[x,y]=branch(p.k,p.d);c=p.kind==='dup'?HOT:COL[6+p.k];}
+  else{const tx=geo.vert?q.x+q.w*0.5:p.from[0],ty=geo.vert?p.from[1]:q.y+q.h*0.5;x=lerp(p.from[0],tx,p.d);y=lerp(p.from[1],ty,p.d);c=HOT;r=6.5*(1-p.d*0.5);}
+  h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"${p.hold?' fill-opacity=".45"':''}/>`;}
+ [2,4,5,6,7,8].forEach(i=>{if(SIM.pulse[i]>0){const n=i<6?geo.pts[i]:geo.eps[i-6];h+=`<circle cx="${n.x}" cy="${n.y}" r="${geo.r+4+(1-SIM.pulse[i])*16}" fill="none" stroke="${i===2||i===4?HOT:COL[i]}" stroke-width="2" stroke-opacity="${SIM.pulse[i]}"/>`;}});
+ if(SIM.outage>0){const s0=geo.pts[0];h+=`<circle cx="${s0.x}" cy="${s0.y}" r="${geo.r+8}" fill="none" stroke="${HOT}" stroke-width="3" stroke-dasharray="4 4"/>`;}
+ el.innerHTML=h;
+};
+const fmt=n=>n.toLocaleString('en-GB');
+const hud=()=>{
+ $('cIn').textContent=fmt(SIM.cIn);$('cGold').textContent=fmt(SIM.cGold);$('cDup').textContent=fmt(SIM.cDup);$('cQ').textContent=fmt(SIM.cQ);
+ $('sBI').textContent=fmt(SIM.served[0]);$('sML').textContent=fmt(SIM.served[1]);$('sRAG').textContent=fmt(SIM.served[2]);
+ const hg=$('hGold');if(SIM.leak>0){hg.textContent='Gold over-counts by '+SIM.leak+' duplicate'+(SIM.leak>1?'s':'');hg.className='pill bad';}else{hg.textContent='Gold matches source';hg.className='pill';}
+ const hc=$('hCb');if(SIM.outage>0){hc.textContent='Circuit breaker open · watermark held';hc.className='pill bad';}else{hc.textContent='Circuit breaker closed';hc.className='pill';}
+ $('opStorm').setAttribute('aria-pressed',SIM.storm>0);$('opOut').setAttribute('aria-pressed',SIM.outage>0);
+};
+$('opStorm').addEventListener('click',()=>{SIM.storm=9;hud();});
+$('opOut').addEventListener('click',()=>{SIM.outage=SIM.outage>0?0:5;hud();});
+$('opNaive').addEventListener('click',()=>{SIM.naive=!SIM.naive;if(!SIM.naive)SIM.leak=0;$('opNaive').setAttribute('aria-pressed',SIM.naive);hud();});
+$('opSpeed').addEventListener('input',e=>{SIM.speed=+e.target.value;});
+for(let i=0;i<220;i++)step(0.05);
+let last=performance.now(),hudT=0;
+const loop=now=>{const dt=Math.min(0.05,(now-last)/1000);last=now;step(dt);paint();hudT+=dt;if(hudT>0.15){hudT=0;hud();}requestAnimationFrame(loop);};
+if(reduce){paint();hud();}else requestAnimationFrame(loop);
+
+/* count-up figures */
+document.querySelectorAll('.figs b').forEach(b=>{const m=b.textContent.match(/^(~?)([\d.]+)(.*)$/);if(!m||reduce)return;const target=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length,t0=performance.now();
+ const tick=now=>{const f=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-f,3);b.textContent=m[1]+(target*e).toFixed(dec)+m[3];if(f<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);});
+
+/* colour the flow chips by layer */
+const chipCol=x=>/bronze/i.test(x)?'#c46a2c':/silver/i.test(x)?'#8e9bab':/gold/i.test(x)?'#f0a90f':/power bi|analytics|demand/i.test(x)?'#0fa38c':/rag|cited|hybrid|chunk/i.test(x)?'#e3468a':'#2343e0';
+new MutationObserver(()=>document.querySelectorAll('.flow span:not([style])').forEach(s=>{const c=chipCol(s.textContent);s.style.borderColor=c;s.style.boxShadow=`inset 5px 0 0 ${c}`;})).observe($('dossier'),{childList:true,subtree:true});
+document.querySelectorAll('.flow span').forEach(s=>{const c=chipCol(s.textContent);s.style.borderColor=c;s.style.boxShadow=`inset 5px 0 0 ${c}`;});
+
+
+/* ---------- Replay lab ---------- */
+let R;
+const rInit=()=>{R={clock:0,next:1001,versions:{},deliv:[],seed:7};
+ const rnd=()=>{R.seed=R.seed*16807%2147483647;return R.seed/2147483647;};R.rnd=rnd;
+ act('new',true);act('new',true);act('upd',true);act('new',true);act('dup',true);act('stale',true);};
+const amt=()=>Math.round(20+R.rnd()*180);
+const emit=(ev,tag)=>{R.deliv.push(Object.assign({},ev,{tag}));};
+const act=(a,quiet)=>{
+ const ids=Object.keys(R.versions);
+ if(a==='new'){const id='ORD-'+(R.next++);const ev={eid:'e'+(++R.clock),id,amt:amt(),ts:R.clock,v:1};R.versions[id]=[ev];emit(ev,'new');}
+ else if(a==='upd'){if(!ids.length)return act('new');const id=ids[Math.floor(R.rnd()*ids.length)];const vs=R.versions[id];const ev={eid:'e'+(++R.clock),id,amt:amt(),ts:R.clock,v:vs.length+1};vs.push(ev);emit(ev,'update');}
+ else if(a==='dup'){const last=R.deliv[R.deliv.length-1];if(last)emit(last,'duplicate');}
+ else if(a==='stale'){const cand=ids.filter(i=>R.versions[i].length>1);if(!cand.length){act('upd',true);return act('stale',quiet);}const id=cand[Math.floor(R.rnd()*cand.length)];emit(R.versions[id][0],'stale');}
+ else if(a==='crash'){R.deliv.slice(-3).forEach(d=>emit(d,'replayed'));}
+ if(!quiet)rRender();
+};
+const rRender=()=>{
+ const src={};Object.values(R.versions).forEach(vs=>{const l=vs[vs.length-1];src[l.id]=l;});
+ const srcT=Object.values(src).reduce((a,e)=>a+e.amt,0);
+ const naiveT=R.deliv.reduce((a,e)=>a+e.amt,0);
+ const m={};R.deliv.forEach(e=>{const cur=m[e.id];if(!cur||e.ts>cur.ts)m[e.id]=e;});
+ const mT=Object.values(m).reduce((a,e)=>a+e.amt,0);
+ const gbp=n=>'£'+n.toLocaleString('en-GB');
+ $('rSrc').textContent=gbp(srcT);$('rSrcN').textContent=Object.keys(src).length+' orders';
+ $('rNaive').textContent=gbp(naiveT);$('rNaiveN').textContent=R.deliv.length+' rows · '+(naiveT===srcT?'matches source':'off by '+gbp(naiveT-srcT));
+ $('rMerge').textContent=gbp(mT);$('rMergeN').textContent=Object.keys(m).length+' rows · '+(mT===srcT?'matches source':'off by '+gbp(mT-srcT));
+ $('rNaiveBox').className='sink'+(naiveT!==srcT?' bad':' ok');$('rMergeBox').className='sink'+(mT!==srcT?' bad':' ok');
+ const note={new:'inserted',update:'newer version, applied',duplicate:'same event_id, MERGE matched, no change',stale:'older version, MERGE ignored',replayed:'replayed, MERGE matched, no change'};
+ $('rLog').innerHTML=R.deliv.slice().reverse().map(e=>`<div><span class="tag${e.tag==='new'||e.tag==='update'?'':' w'}">${esc(e.tag)}</span><span>${esc(e.eid)} ${esc(e.id)} v${e.v} £${e.amt}</span><span style="color:var(--mute)">${esc(note[e.tag])}</span></div>`).join('');
+ $('rRows').innerHTML=Object.values(m).sort((a,b)=>a.id<b.id?-1:1).map(e=>`<tr><td>${esc(e.id)}</td><td style="text-align:right">£${e.amt}</td><td>v${e.v}</td></tr>`).join('');
+};
+document.querySelector('#replayLab .ctrls').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.a);});
+$('rReset').addEventListener('click',()=>{rInit();rRender();});
+rInit();rRender();
+
+/* ---------- Retrieval lab ---------- */
+const docs=[
+ {id:"RB-12",src:"Runbook",acl:"eng",t:"When a partner file fails validation, the circuit breaker holds the watermark and skips dependent gold tables; the run is marked partial."},
+ {id:"DD-04",src:"Design doc",acl:"eng",t:"Delta MERGE keyed on event_id makes replayed micro-batches idempotent, so a crash and restart never duplicates rows."},
+ {id:"DD-07",src:"Design doc",acl:"eng",t:"Watermarks bound streaming state. Events arriving more than 30 minutes late are written to a late-events table instead of changing closed windows."},
+ {id:"RB-03",src:"Runbook",acl:"eng",t:"To backfill a day, rerun the pipeline with the same run_id. Bronze and silver will not duplicate and the retry is audited."},
+ {id:"DD-11",src:"Design doc",acl:"eng",t:"Gold revenue facts are reconciled to source totals before the Power BI refresh is allowed to publish."},
+ {id:"HR-02",src:"HR policy",acl:"hr",t:"Contractor day rates and approval limits are set by the finance team and reviewed every quarter."},
+ {id:"DD-15",src:"Design doc",acl:"eng",t:"Unity Catalog grants table access to the workload's managed identity, never to personal access keys."},
+ {id:"RB-08",src:"Runbook",acl:"eng",t:"Quarantined records are kept for 30 days together with the data-quality rule that rejected them."}
+];
+const stop=new Set("a an the is are to of and or in on for with what how do does if my i we our be by it its at from as this that when not never can will which who".split(" "));
+const toks=x=>x.toLowerCase().replace(/[^a-z0-9_ ]/g," ").split(/\s+/).filter(w=>w&&!stop.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,""));
+const df={};docs.forEach(d=>new Set(toks(d.t)).forEach(w=>df[w]=(df[w]||0)+1));
+const lex=(q,d)=>{const dt=toks(d.t);return toks(q).reduce((a,w)=>a+(dt.includes(w)?Math.log(1+docs.length/(df[w]||1)):0),0);};
+const tri=x=>{const m={};const y=" "+x.toLowerCase().replace(/[^a-z0-9 ]/g,"")+" ";for(let i=0;i<y.length-2;i++){const g=y.slice(i,i+3);m[g]=(m[g]||0)+1;}return m;};
+const cosv=(a,b)=>{let d=0,na=0,nb=0;for(const k in a){na+=a[k]**2;if(b[k])d+=a[k]*b[k];}for(const k in b)nb+=b[k]**2;return d/Math.sqrt(na*nb||1);};
+const retrieve=()=>{
+ const q=$('qIn').value.trim();if(!q)return;const hr=$('qHR').checked;
+ const pool=docs.filter(d=>hr||d.acl!=='hr');const blocked=docs.length-pool.length;const qv=tri(q);
+ const L=pool.map(d=>({d,s:lex(q,d)})).sort((a,b)=>b.s-a.s);
+ const V=pool.map(d=>({d,s:cosv(qv,tri(d.t))})).sort((a,b)=>b.s-a.s);
+ const f={},vs={};L.forEach((x,i)=>f[x.d.id]=(f[x.d.id]||0)+1/(60+i+1));V.forEach((x,i)=>{f[x.d.id]=(f[x.d.id]||0)+1/(60+i+1);vs[x.d.id]=x.s;});
+ const F=pool.map(d=>({d,s:f[d.id]})).sort((a,b)=>b.s-a.s||vs[b.d.id]-vs[a.d.id]);
+ const li=(arr,fmt)=>arr.slice(0,3).map(x=>`<li><code>${esc(x.d.id)}</code> ${fmt(x.s)}</li>`).join('');
+ $('rkL').innerHTML=li(L,v=>v.toFixed(2));$('rkV').innerHTML=li(V,v=>v.toFixed(2));$('rkF').innerHTML=li(F,v=>v.toFixed(4));
+ const top=F[0].d,tl=lex(q,top),tv=vs[top.id];
+ const ok=tl>=2.5&&tv>=0.2;
+ $('ans').innerHTML=ok?`<p class="k">Answer, cited</p><blockquote>${esc(top.t)}</blockquote><p style="margin-top:10px;font-size:15px">Source: <b>${esc(top.id)}</b> · ${esc(top.src)} · lexical ${tl.toFixed(2)}, vector ${tv.toFixed(2)}</p>`
+  :`<p class="k">Abstained</p><blockquote class="abst">No passage in the sources this caller may read supports an answer, so the system declines rather than guess.${blocked?' '+blocked+' document was filtered out by the permission allowlist.':''}</blockquote><p style="margin-top:10px;font-size:15px">Best candidate ${esc(top.id)} scored lexical ${tl.toFixed(2)}, vector ${tv.toFixed(2)}, below the evidence threshold (2.5 and 0.20).</p>`;
+};
+const presets=["What happens if a partner file fails validation?","How do replays avoid duplicate rows?","What about events that arrive late?","How long do we keep rejected records?","What are contractor day rates?","Best pizza in Leeds?"];
+$('presets').innerHTML=presets.map(p=>`<button type="button">${esc(p)}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('qIn').value=b.textContent;retrieve();}});
+$('qForm').addEventListener('submit',e=>{e.preventDefault();retrieve();});
+$('qHR').addEventListener('change',retrieve);
+retrieve();
+
+const copy=(btn,text,label)=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());btn.textContent='Copied';}catch(e){btn.textContent='Select to copy';}setTimeout(()=>btn.textContent=label,2000);});
+copy($('copyBtn'),()=>$('mail').textContent,'Copy email');
+copy($('copyCode'),()=>$('code').textContent,'Copy');
+}
+</script>
+</body>
+</html>
