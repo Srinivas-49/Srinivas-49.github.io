@@ -211,6 +211,37 @@ ul.pts li{margin-bottom:9px}
 .codebox pre .kw{color:var(--ml)}.codebox pre .st{color:var(--bi)}
 @media(max-width:820px){.console{grid-template-columns:minmax(0,1fr)}.ctr{grid-template-columns:repeat(2,minmax(0,1fr))}.ctr div{border-bottom:1px solid var(--rule)}}
 @media(prefers-reduced-motion:reduce){.flow::after,.dossier>*{animation:none}}
+.obs{border:1px solid var(--rule);background:var(--bg);margin-bottom:28px}
+.obsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{padding:16px 20px;border-right:1px solid var(--rule);position:relative}
+.metric:last-child{border-right:0}
+.metric .mk{font-size:14px;color:var(--mute)}
+.metric b{display:block;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric small{display:block;font-size:13px;color:var(--mute)}
+.metric.alert b{color:var(--hot)}
+.spark{display:block;width:100%;height:42px;margin-top:10px}
+.logs{border-top:1px solid var(--rule);max-height:170px;overflow:auto;padding:10px 20px;font:12.5px/1.6 "JetBrains Mono",monospace;background:var(--plane2)}
+.logs div{white-space:pre-wrap;overflow-wrap:anywhere}
+.logs .w{color:var(--hot)}
+.logs .i{color:var(--mute)}
+.tk{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);border:1px solid var(--rule);background:var(--bg)}
+.tkTabs{display:flex;flex-direction:column;border-right:1px solid var(--rule)}
+.tkTabs button{all:unset;cursor:pointer;padding:14px 18px;min-height:44px;border-bottom:1px solid var(--rule);font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:10px}
+.tkTabs button i{width:10px;height:10px;border-radius:50%;flex:none}
+.tkTabs button[aria-selected=true]{background:var(--plane2);box-shadow:inset 4px 0 0 var(--c)}
+.tkTabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.tkBody{padding:22px;min-width:0}
+.tkBody h3{font-size:24px}
+.tkBody .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.tkBody .why div{border-top:3px solid var(--c);padding-top:8px;font-size:15px}
+.tkBody .why b{display:block;font-weight:600;margin-bottom:2px}
+.tkBody .used{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.tkBody pre{max-height:520px}
+.tkBody .cm{color:var(--mute);font-style:italic}
+.tkBody .kw{color:var(--ml);font-weight:500}
+.tkBody .str{color:var(--bi)}
+@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(2){border-right:0}.metric{border-bottom:1px solid var(--rule)}.tk{grid-template-columns:minmax(0,1fr)}.tkTabs{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--rule)}.tkTabs button{border-right:1px solid var(--rule);font-size:14.5px;padding:10px 14px}.tkBody .why{grid-template-columns:minmax(0,1fr)}}
 footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
 @media(max-width:900px){.figs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.princ,.repos,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}.spec{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:720px){.top,.job,.dhead,.dgrid,.cgrid,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -219,7 +250,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Srinivasareddy Medagam</b><span class="links" style="display:contents"><a href="#platform">Platform</a><a href="#cases">Systems</a><a href="#labs">Labs</a><a href="#failures">Failure modes</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></div></nav>
+<nav><div class="wrap"><b>Srinivasareddy Medagam</b><span class="links" style="display:contents"><a href="#platform">Platform</a><a href="#cases">Systems</a><a href="#toolkit">Toolkit</a><a href="#labs">Labs</a><a href="#failures">Failure modes</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></div></nav>
 
 <header class="band hero" id="platform"><div class="wrap">
  <div class="top">
@@ -275,6 +306,258 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
  <div class="dossier" id="dossier"></div>
 </div></section>
 
+
+<section class="band" id="toolkit" style="background:var(--plane2)"><div class="wrap">
+ <h2>Production engineering toolkit</h2>
+ <p class="intro">What keeps a platform trustworthy after go-live: governance, quality gates, observability, safe backfills, retries and deduplication. The monitor below watches the live platform at the top of the page, so try a duplicate storm or a source outage and watch the alerts fire.</p>
+
+ <div class="obs" id="obs">
+  <div class="obsh"><b>Platform monitor</b><span id="obsAlert" class="pill">All checks passing</span></div>
+  <div class="mgrid">
+   <div class="metric"><span class="mk">Throughput</span><b id="mTp">0</b><small>events per second</small><svg class="spark" id="spTp" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
+   <div class="metric"><span class="mk">Gold freshness</span><b id="mFr">0s</b><small>since last merge · alert above 3s</small><svg class="spark" id="spFr" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
+   <div class="metric"><span class="mk">Quality pass rate</span><b id="mDq">100%</b><small>valid, unique rows · alert below 85%</small><svg class="spark" id="spDq" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
+   <div class="metric"><span class="mk">Duplicates caught</span><b id="mDu">0</b><small>per second, by MERGE</small><svg class="spark" id="spDu" preserveAspectRatio="none" viewBox="0 0 100 30"></svg></div>
+  </div>
+  <div class="logs" id="obsLog" aria-live="polite"></div>
+ </div>
+
+ <div class="tk">
+  <div class="tkTabs" id="tkTabs" role="tablist"></div>
+  <div class="tkBody" id="tkBody"></div>
+ </div>
+ <p style="color:var(--mute);font-size:14.5px;margin-top:14px">Simplified, readable versions of the patterns used across my projects; production code adds configuration, tests and error types.</p>
+</div></section>
+
+<script type="text/plain" id="code-gov">-- Access is granted to groups, never to individuals
+GRANT USE CATALOG ON CATALOG prod TO `data-engineers`;
+GRANT SELECT ON SCHEMA prod.gold TO `analysts`;
+
+-- Tag sensitive columns so they are discoverable and auditable
+ALTER TABLE prod.silver.customers
+  ALTER COLUMN email SET TAGS ('pii' = 'email');
+
+-- Column mask: only the pii-readers group sees raw email
+CREATE OR REPLACE FUNCTION prod.sec.mask_email(email STRING)
+  RETURN CASE WHEN is_account_group_member('pii-readers') THEN email
+              ELSE regexp_replace(email, '^[^@]+', '***') END;
+ALTER TABLE prod.silver.customers
+  ALTER COLUMN email SET MASK prod.sec.mask_email;
+
+-- Row filter: regional teams see only their region
+CREATE OR REPLACE FUNCTION prod.sec.region_rows(region STRING)
+  RETURN is_account_group_member('admins')
+      OR is_account_group_member(concat('region-', region));
+ALTER TABLE prod.gold.fact_revenue
+  SET ROW FILTER prod.sec.region_rows ON (region);
+
+-- Lineage: what feeds the revenue fact?
+SELECT source_table_full_name, entity_type, event_time
+FROM system.access.table_lineage
+WHERE target_table_full_name = 'prod.gold.fact_revenue'
+ORDER BY event_time DESC;</script>
+
+<script type="text/plain" id="code-dq">from pyspark.sql import functions as F
+
+# Data contract: each rule has an action - fail the run, quarantine the row, or warn
+RULES = [
+    ("order_id_present", "order_id IS NOT NULL",                 "fail"),
+    ("amount_positive",  "amount > 0",                           "quarantine"),
+    ("known_currency",   "currency IN ('GBP', 'EUR', 'USD')",    "quarantine"),
+    ("recent_event",     "event_ts >= current_date() - INTERVAL 30 DAYS", "warn"),
+]
+
+def apply_contract(df, run_id):
+    for name, rule, _ in RULES:
+        df = df.withColumn(f"_ok_{name}", F.coalesce(F.expr(rule), F.lit(False)))
+
+    fails = [n for n, _, a in RULES if a == "fail"]
+    if df.filter(" OR ".join(f"NOT _ok_{n}" for n in fails)).limit(1).count():
+        raise ContractViolation(fails, run_id)          # stop before anything is written
+
+    q_rules = [n for n, _, a in RULES if a == "quarantine"]
+    is_bad = " OR ".join(f"NOT _ok_{n}" for n in q_rules)
+    checks = [c for c in df.columns if c.startswith("_ok_")]
+
+    quarantined = (df.filter(is_bad)
+        .withColumn("_failed_rules", F.concat_ws(",", *[
+            F.when(~F.col(f"_ok_{n}"), F.lit(n)) for n in q_rules]))
+        .withColumn("_run_id", F.lit(run_id))
+        .withColumn("_quarantined_at", F.current_timestamp())
+        .drop(*checks))
+    good = df.filter(f"NOT ({is_bad})").drop(*checks)
+    return good, quarantined
+
+def reconcile(source, target, measure, run_id):
+    """Row count and value total must match before Gold is published."""
+    s = source.agg(F.count("*").alias("n"), F.sum(measure).alias("v")).first()
+    t = target.agg(F.count("*").alias("n"), F.sum(measure).alias("v")).first()
+    if (s.n, s.v) != (t.n, t.v):
+        raise ReconciliationError(run_id, source=s, target=t)</script>
+
+<script type="text/plain" id="code-mon">import json, logging
+from pyspark.sql.streaming import StreamingQueryListener
+
+log = logging.getLogger("pipeline")
+
+def emit(event, **fields):
+    # One JSON line per event: searchable in Log Analytics or any log store
+    log.info(json.dumps({"event": event, **fields}, default=str))
+
+class PipelineMonitor(StreamingQueryListener):
+    def onQueryStarted(self, e):
+        emit("query_started", query=e.name, id=e.id)
+
+    def onQueryProgress(self, e):
+        p = e.progress
+        late = sum(op.numRowsDroppedByWatermark for op in p.stateOperators)
+        emit("batch_progress", query=p.name, batch=p.batchId,
+             rows_in=p.numInputRows,
+             rows_per_sec=round(p.processedRowsPerSecond or 0, 1),
+             trigger_ms=p.durationMs.get("triggerExecution"),
+             late_rows_dropped=late)
+        if late:
+            alert("late events beyond watermark", query=p.name, rows=late)
+
+    def onQueryIdle(self, e):
+        pass
+
+    def onQueryTerminated(self, e):
+        if e.exception:
+            alert("stream terminated", id=e.id, error=e.exception[:500])
+
+spark.streams.addListener(PipelineMonitor())
+
+# Freshness SLO: every Gold table loaded within the last hour
+stale = spark.sql("""
+    SELECT table_name,
+           timestampdiff(MINUTE, max(loaded_at), current_timestamp()) AS lag_min
+    FROM ops.load_audit
+    GROUP BY table_name
+    HAVING lag_min > 60""")
+for row in stale.collect():
+    alert("freshness SLO breached", table=row.table_name, lag_min=row.lag_min)</script>
+
+<script type="text/plain" id="code-bf">from datetime import date, timedelta
+
+def backfill(table, start: date, end: date, run_id: str):
+    """Idempotent reload of a date range. Rerunning with the same run_id is safe:
+    each day's partition is replaced, never appended."""
+    day = start
+    while day <= end:
+        good, quarantined = apply_contract(read_source(day), run_id)
+        (good.withColumn("event_date", F.lit(day))
+             .withColumn("_run_id", F.lit(run_id))
+             .write.format("delta").mode("overwrite")
+             .option("replaceWhere", f"event_date = '{day}'")
+             .saveAsTable(table))
+        quarantined.write.format("delta").mode("append").saveAsTable("ops.quarantine")
+        audit(table, day, run_id, rows=good.count())
+        day += timedelta(days=1)
+
+# Backload a stream from an earlier point: new checkpoint, explicit start
+(spark.readStream.format("kafka")
+    .option("subscribe", "cdc.orders")
+    .option("startingTimestamp", "1732924800000")   # replay from 30 Nov 00:00 UTC
+    .load()
+    .writeStream.foreachBatch(upsert)               # idempotent MERGE, so overlap is harmless
+    .option("checkpointLocation", "/chk/orders_backload_v2")
+    .start())
+
+# Bad load? Compare, then roll back atomically with Delta time travel
+before = spark.read.option("versionAsOf", 412).table("prod.gold.fact_revenue")
+spark.sql("RESTORE TABLE prod.gold.fact_revenue TO VERSION AS OF 412")</script>
+
+<script type="text/plain" id="code-retry">import json, random, time
+from functools import wraps
+
+TRANSIENT = ("ConcurrentAppendException", "Throttl", "Timeout", "503", "429")
+
+def retry(max_attempts=5, base=2.0, cap=60):
+    """Exponential backoff with jitter, for transient errors only.
+    Safe because every write it wraps is idempotent."""
+    def deco(fn):
+        @wraps(fn)
+        def run(*args, **kwargs):
+            for attempt in range(1, max_attempts + 1):
+                try:
+                    return fn(*args, **kwargs)
+                except Exception as e:
+                    transient = any(t in repr(e) for t in TRANSIENT)
+                    if not transient or attempt == max_attempts:
+                        emit("giving_up", fn=fn.__name__, attempt=attempt, error=repr(e)[:300])
+                        raise
+                    wait = min(cap, base ** attempt) * random.uniform(0.5, 1.0)
+                    emit("retrying", fn=fn.__name__, attempt=attempt, wait_s=round(wait, 1))
+                    time.sleep(wait)
+        return run
+    return deco
+
+class CircuitBreaker:
+    """After N consecutive failures a source is skipped: its watermark is held
+    and dependent Gold tables wait, so the run is partial, never wrong."""
+    def __init__(self, threshold=3):
+        self.threshold, self.failures = threshold, {}
+
+    def allow(self, source):
+        return self.failures.get(source, 0) < self.threshold
+
+    def record(self, source, ok):
+        self.failures[source] = 0 if ok else self.failures.get(source, 0) + 1
+
+@retry()
+def merge_batch(df, batch_id):
+    upsert(df, batch_id)</script>
+
+<script type="text/plain" id="code-dd">from pyspark.sql import Window, functions as F
+
+# 1. Batch: keep only the latest version of each business key
+w = Window.partitionBy("order_id").orderBy(F.col("event_ts").desc(), F.col("lsn").desc())
+latest = (raw.withColumn("_rn", F.row_number().over(w))
+             .filter("_rn = 1")
+             .drop("_rn"))
+
+# 2. Streaming: drop exact redeliveries with bounded state (Spark 3.5+)
+deduped = (stream
+    .withWatermark("event_ts", "30 minutes")
+    .dropDuplicatesWithinWatermark(["event_id"]))
+
+# 3. Sink: MERGE, so replays never double count and stale updates never win
+def upsert(batch_df, batch_id):
+    batch_df.createOrReplaceTempView("updates")
+    batch_df.sparkSession.sql("""
+        MERGE INTO silver.orders AS t
+        USING updates AS s
+          ON t.order_id = s.order_id
+        WHEN MATCHED AND s.event_ts > t.event_ts THEN UPDATE SET *
+        WHEN NOT MATCHED THEN INSERT *
+    """)
+
+# 4. Prove it: duplicates per key must be zero after every run
+dupes = spark.table("silver.orders").groupBy("order_id").count().filter("count > 1")
+assert dupes.limit(1).count() == 0, "duplicate order_id in silver.orders"</script>
+
+<script type="text/plain" id="code-perf">from pyspark.sql import functions as F
+
+spark.conf.set("spark.sql.adaptive.enabled", "true")            # AQE: re-plan at runtime
+spark.conf.set("spark.sql.adaptive.skewJoin.enabled", "true")   # split skewed partitions
+
+# Prune partitions first, then broadcast the small dimension
+orders = spark.table("silver.orders").filter("event_date >= date_sub(current_date(), 7)")
+fact = orders.join(F.broadcast(spark.table("gold.dim_product")), "product_id")
+
+# Salt a hot key when one customer dominates the join
+SALT = 16
+hot = orders.withColumn("_salt", (F.rand() * SALT).cast("int"))
+dim = (spark.table("gold.dim_customer")
+          .crossJoin(spark.range(SALT).withColumnRenamed("id", "_salt")))
+joined = hot.join(dim, ["customer_id", "_salt"]).drop("_salt")
+
+# Read the plan before and after tuning; keep the numbers
+fact.explain("formatted")
+
+# Co-locate data for the filters people actually run
+spark.sql("OPTIMIZE gold.fact_revenue ZORDER BY (customer_id, event_date)")</script>
 
 <section class="band" id="labs"><div class="wrap">
  <h2>Labs: try the guarantees yourself</h2>
@@ -579,7 +862,7 @@ const step=dt=>{
   if(p.phase==='main'){p.t+=v*dt;
    if(p.kind==='dup'&&!SIM.naive&&p.t>=0.4){p.phase='q';p.d=0;p.from=along(0.4);SIM.cDup++;SIM.pulse[2]=1;}
    else if(p.kind==='bad'&&p.t>=0.8){p.phase='q';p.d=0;p.from=along(0.8);SIM.cQ++;SIM.pulse[4]=1;}
-   else if(p.t>=1){if(SIM.outage>0){p.hold=true;p.t=1;}else{p.phase='br';p.d=0;SIM.cGold++;if(p.kind==='dup')SIM.leak++;SIM.pulse[5]=1;}}}
+   else if(p.t>=1){if(SIM.outage>0){p.hold=true;p.t=1;}else{p.phase='br';p.d=0;SIM.cGold++;SIM.lastGold=performance.now();if(p.kind==='dup')SIM.leak++;SIM.pulse[5]=1;}}}
   else if(p.phase==='br'){p.d+=dt*0.9*SIM.speed;if(p.d>=1){p.done=true;SIM.served[p.k]++;SIM.pulse[6+p.k]=1;}}
   else if(p.phase==='q'){p.d+=dt*1.4*SIM.speed;if(p.d>=1)p.done=true;}
  }
@@ -623,6 +906,68 @@ const chipCol=x=>/bronze/i.test(x)?'#c46a2c':/silver/i.test(x)?'#8e9bab':/gold/i
 new MutationObserver(()=>document.querySelectorAll('.flow span:not([style])').forEach(s=>{const c=chipCol(s.textContent);s.style.borderColor=c;s.style.boxShadow=`inset 5px 0 0 ${c}`;})).observe($('dossier'),{childList:true,subtree:true});
 document.querySelectorAll('.flow span').forEach(s=>{const c=chipCol(s.textContent);s.style.borderColor=c;s.style.boxShadow=`inset 5px 0 0 ${c}`;});
 
+
+
+/* ---------- Production toolkit ---------- */
+const tk=[
+ {id:"code-gov",t:"Governance",c:"#2343e0",lang:"SQL · Unity Catalog",
+  w:[["Least privilege","Grants go to groups, never people, and are reviewed in code."],["PII protected at the column","Tags make sensitive data findable; masks and row filters enforce who sees it."],["Lineage you can query","System tables answer what feeds a report before anyone changes it."]],
+  u:"CareSync (Unity Catalog access, lineage, audit trails, managed identity)"},
+ {id:"code-dq",t:"Data quality",c:"#0fa38c",lang:"PySpark",
+  w:[["Contracts with actions","Each rule fails the run, quarantines the row or warns, so severity is explicit."],["Nothing silently dropped","Quarantined rows keep the rules they broke and the run that caught them."],["Reconcile before publish","Counts and totals must match source before Gold goes live."]],
+  u:"Inference Labs (1.11M records, 100K duplicates, 10K quarantined), CareSync (7 rule types)"},
+ {id:"code-mon",t:"Monitoring & logging",c:"#7b45e8",lang:"PySpark · Structured Streaming",
+  w:[["Structured logs","One JSON line per event, ready for Log Analytics queries and dashboards."],["Late data is visible","numRowsDroppedByWatermark is logged and alerted, never silently lost."],["Freshness SLOs","Every Gold table has a lag budget, checked from the load audit."]],
+  u:"Real-Time Mobility Analytics, E-Commerce CDC (monitoring, observability and AI triage)"},
+ {id:"code-bf",t:"Backfill & backload",c:"#c46a2c",lang:"PySpark · Delta Lake",
+  w:[["Idempotent by partition","replaceWhere overwrites one day at a time, so a rerun can never duplicate."],["Replay streams safely","A new checkpoint and explicit start offset, landing through idempotent MERGE."],["Atomic rollback","Delta time travel compares versions; RESTORE undoes a bad load in one step."]],
+  u:"CareSync (same run ID retries, watermark held), Inference Labs (runbooks)"},
+ {id:"code-retry",t:"Retry & circuit breaker",c:"#ff4b3a",lang:"Python",
+  w:[["Retry only the transient","Throttling, timeouts and write conflicts retry; bad data fails fast."],["Backoff with jitter","Exponential waits with randomness avoid retry storms."],["Fail safe, not silent","A tripped breaker holds the watermark and makes the run partial, never wrong."]],
+  u:"CareSync (circuit breaker), E-Commerce CDC (8 failure scenarios)"},
+ {id:"code-dd",t:"Deduplication",c:"#e3468a",lang:"PySpark",
+  w:[["Latest version wins","row_number over event time and log sequence keeps one row per key."],["Bounded streaming state","dropDuplicatesWithinWatermark removes redeliveries without unbounded memory."],["Proved after every run","A zero-duplicates assertion fails the job if anything slips through."]],
+  u:"E-Commerce CDC, Real-Time Mobility Analytics, Inference Labs"},
+ {id:"code-perf",t:"Spark performance",c:"#f0a90f",lang:"PySpark",
+  w:[["Plan first","Tuning starts from explain('formatted'), not guesswork."],["Prune, broadcast, salt","Partition filters, broadcast dimensions and salted hot keys tame skew."],["Layout for the query","OPTIMIZE and Z-ORDER co-locate the columns people filter on."]],
+  u:"Inference Labs (critical job about 2× faster, roughly half the runtime and compute)"}
+];
+const hl=src=>esc(src).split('\n').map(l=>{
+ const m=l.match(/^(.*?)(\s*(#|--)\s.*)$/);let code=m?m[1]:l,cm=m?m[2]:'';
+ code=code.replace(/\b(def|class|return|for|in|if|else|import|from|raise|while|with|try|except|assert|lambda|SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|MERGE INTO|USING|WHEN|MATCHED|NOT|THEN|UPDATE SET|INSERT|GRANT|ON|TO|ALTER TABLE|ALTER COLUMN|SET|CREATE OR REPLACE FUNCTION|RETURN|CASE|END|RESTORE TABLE|OPTIMIZE|ZORDER BY)\b/g,'<span class="kw">$1</span>')
+          .replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)/g,'<span class="str">$1</span>');
+ return code+(cm?`<span class="cm">${cm}</span>`:'');}).join('\n');
+let tkSel=0;
+const tkRender=()=>{const x=tk[tkSel];const code=$(x.id).textContent.replace(/^\n/,'');
+ document.querySelectorAll('#tkTabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===tkSel));
+ $('tkBody').style.setProperty('--c',x.c);
+ $('tkBody').innerHTML=`<h3>${esc(x.t)}</h3><div class="why">${x.w.map(w=>`<div><b>${esc(w[0])}</b>${esc(w[1])}</div>`).join('')}</div><p class="used"><b style="color:var(--ink)">Applied in:</b> ${esc(x.u)}</p><div class="codebox"><div class="codebar"><span>${esc(x.lang)}</span><button class="btn" id="tkCopy" type="button" style="min-height:36px">Copy</button></div><pre>${hl(code)}</pre></div>`;
+ copy($('tkCopy'),()=>code,'Copy');};
+$('tkTabs').innerHTML=tk.map((x,i)=>`<button type="button" role="tab" data-i="${i}" style="--c:${x.c}"><i style="background:${x.c}"></i>${esc(x.t)}</button>`).join('');
+$('tkTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tkSel=+b.dataset.i;tkRender();}});
+$('tkTabs').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();tkSel=(tkSel+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:tk.length-1))%tk.length;tkRender();$('tkTabs').children[tkSel].focus();}});
+
+/* live monitor driven by the platform simulation */
+const H={tp:[],fr:[],dq:[],du:[]};let prev={in:SIM.cIn,dup:SIM.cDup,q:SIM.cQ,t:performance.now()};let lastAlert='';
+const spark=(id,arr,color,max)=>{const n=arr.length;if(n<2)return;const m=max||Math.max(1,...arr);const pts=arr.map((v,i)=>`${(i/(n-1)*100).toFixed(1)},${(29-v/m*27).toFixed(1)}`).join(' ');
+ $(id).innerHTML=`<polygon points="0,30 ${pts} 100,30" fill="${color}" fill-opacity=".14"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;};
+const logLine=(lvl,obj)=>{const d=document.createElement('div');d.className=lvl==='WARN'?'w':'i';d.textContent=`${new Date().toISOString().slice(11,19)} ${lvl} ${JSON.stringify(obj)}`;const L=$('obsLog');L.prepend(d);while(L.children.length>40)L.lastChild.remove();};
+let tickN=0;
+const monitor=()=>{const now=performance.now(),dt=(now-prev.t)/1000||1;
+ const tp=(SIM.cIn-prev.in)/dt,du=(SIM.cDup-prev.dup)/dt,inN=SIM.cIn-prev.in,badN=(SIM.cDup-prev.dup)+(SIM.cQ-prev.q);
+ const dq=inN?Math.max(0,100*(1-badN/inN)):100;const fr=SIM.lastGold?(now-SIM.lastGold)/1000:0;
+ prev={in:SIM.cIn,dup:SIM.cDup,q:SIM.cQ,t:now};
+ for(const [k,v] of [['tp',tp],['fr',fr],['dq',dq],['du',du]]){H[k].push(v);if(H[k].length>40)H[k].shift();}
+ $('mTp').textContent=tp.toFixed(1);$('mFr').textContent=fr.toFixed(1)+'s';$('mDq').textContent=dq.toFixed(0)+'%';$('mDu').textContent=du.toFixed(1);
+ const frBad=fr>3,dqBad=dq<85;
+ $('mFr').parentElement.classList.toggle('alert',frBad);$('mDq').parentElement.classList.toggle('alert',dqBad);
+ spark('spTp',H.tp,'#2343e0');spark('spFr',H.fr,frBad?'#ff4b3a':'#7b45e8');spark('spDq',H.dq,dqBad?'#ff4b3a':'#0fa38c',100);spark('spDu',H.du,'#e3468a');
+ const a=frBad?'Freshness SLO breached':dqBad?'Quality pass rate below 85%':SIM.leak?'Gold over-counting: MERGE disabled':'';
+ const pill=$('obsAlert');pill.textContent=a||'All checks passing';pill.className='pill'+(a?' bad':'');
+ if(a&&a!==lastAlert)logLine('WARN',{event:'alert',rule:a,fresh_s:+fr.toFixed(1),dq_pct:+dq.toFixed(0),circuit:SIM.outage>0?'open':'closed'});
+ lastAlert=a;
+ if(++tickN%4===0)logLine('INFO',{event:'batch_progress',rows_in:inN,rows_per_sec:+tp.toFixed(1),dups_caught:SIM.cDup,quarantined:SIM.cQ,late_rows_dropped:0});
+};
 
 /* ---------- Replay lab ---------- */
 let R;
@@ -699,6 +1044,7 @@ retrieve();
 
 const copy=(btn,text,label)=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());btn.textContent='Copied';}catch(e){btn.textContent='Select to copy';}setTimeout(()=>btn.textContent=label,2000);});
 copy($('copyBtn'),()=>$('mail').textContent,'Copy email');
+tkRender();monitor();setInterval(monitor,1000);
 copy($('copyCode'),()=>$('code').textContent,'Copy');
 }
 </script>
