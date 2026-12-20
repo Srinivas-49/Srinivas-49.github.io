@@ -646,7 +646,7 @@ spark.sql("OPTIMIZE gold.fact_revenue ZORDER BY (customer_id, event_date)")</scr
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
  <h2 style="margin-bottom:24px">Experience</h2>
  <div class="job">
-  <div><h3>Data Engineer (internship)<br>Inference Labs</h3><p class="when">Jun 2023 – May 2024 · Bengaluru, India</p></div>
+  <div><h3>Associate Data Engineer<br>Hexaware Technologies</h3><p class="when">Jun 2023 – Aug 2024 · Full-time · Bengaluru, India</p></div>
   <div>
    <p>Delivered PySpark and SQL transformations across a Delta Lake medallion architecture on Azure Databricks, producing daily revenue reporting under a morning SLA.</p>
    <ul class="pts">
@@ -656,6 +656,18 @@ spark.sql("OPTIMIZE gold.fact_revenue ZORDER BY (customer_id, event_date)")</scr
     <li><b>Operations and stakeholders.</b> Orchestrated pipelines with Azure Data Factory and Databricks Jobs, wrote failure runbooks, and turned analysts' reporting needs into dimensional models.</li>
    </ul>
    <div class="chips"><span>Azure Databricks</span><span>PySpark</span><span>Spark SQL</span><span>Delta Lake</span><span>Azure Data Factory</span><span>SQL</span></div>
+  </div>
+ </div>
+ <div class="job">
+  <div><h3>Data Engineer Intern<br>Hexaware Technologies</h3><p class="when">Jan 2023 – Jun 2023 · Bengaluru, India</p></div>
+  <div>
+   <p>Joined the same Azure data engineering project as an intern and was converted to a full-time Associate Data Engineer role in June 2023.</p>
+   <ul class="pts">
+    <li>Assisted with ingestion and transformation tasks in Azure Data Factory and Databricks under mentorship; wrote SQL queries and basic data checks to support pipeline development.</li>
+    <li>Automated small enhancements (logging, validations, documentation) to reduce manual effort and improve development efficiency.</li>
+    <li>Applied best practices such as version control (Git) and coding standards while delivering assigned modules to production readiness.</li>
+   </ul>
+   <div class="chips"><span>Azure Data Factory</span><span>Azure Databricks</span><span>SQL</span><span>Git</span></div>
   </div>
  </div>
 </div></section>
@@ -699,9 +711,9 @@ const st=[
  {n:"Ingest",s:"CDC · Kafka · ADF",d:"Debezium captures row-level changes into Kafka; Event Hubs and metadata-driven Azure Data Factory handle streaming and batch.",g:"Offsets are committed only after the write succeeds, so a crash replays rather than loses data.",t:"Debezium, Kafka, Event Hubs, Azure Data Factory",p:"E-Commerce CDC, Mobility, CareSync"},
  {n:"Spark",s:"streaming MERGE",d:"Spark Structured Streaming applies changes with event-time watermarks, deduplication and Delta MERGE keyed on deterministic IDs.",g:"Replaying the same input after a restart gives identical results: effectively-once.",t:"PySpark, Structured Streaming, Delta MERGE, checkpoints",p:"Mobility, E-Commerce CDC"},
  {n:"Bronze",s:"raw, replayable",d:"Raw data lands append-only with load metadata, preserving history for backfill and audit.",g:"Schema evolution is handled without losing history; retries with the same run ID never duplicate.",t:"Delta Lake, Auto Loader, Unity Catalog volumes",p:"CareSync, Lakeflow ETL"},
- {n:"Silver",s:"contracts · quality",d:"Cleansed, conformed tables behind data contracts and seven types of quality rule.",g:"Bad records quarantine, warn or fail the run; source-to-target reconciliation before publishing.",t:"Data contracts, quarantine, reconciliation, SCD Type 2",p:"Inference Labs, CareSync"},
- {n:"Gold",s:"curated marts",d:"Contract-checked marts and star schemas, governed by Unity Catalog with lineage and role-based access.",g:"A circuit breaker holds the watermark and skips dependent Gold tables when a source fails.",t:"Star schema, semantic layer, Unity Catalog, managed identity",p:"CareSync, Inference Labs"},
- {n:"BI",s:"semantic models",d:"Power BI models on Gold: constellation schemas, DAX measures and row-level security.",g:"One governed definition of each metric, delivered to the business every morning.",t:"Power BI, DAX, RLS, dimensional modelling",p:"Inference Labs revenue reporting, Power BI data model"},
+ {n:"Silver",s:"contracts · quality",d:"Cleansed, conformed tables behind data contracts and seven types of quality rule.",g:"Bad records quarantine, warn or fail the run; source-to-target reconciliation before publishing.",t:"Data contracts, quarantine, reconciliation, SCD Type 2",p:"Hexaware Technologies, CareSync"},
+ {n:"Gold",s:"curated marts",d:"Contract-checked marts and star schemas, governed by Unity Catalog with lineage and role-based access.",g:"A circuit breaker holds the watermark and skips dependent Gold tables when a source fails.",t:"Star schema, semantic layer, Unity Catalog, managed identity",p:"CareSync, Hexaware Technologies"},
+ {n:"BI",s:"semantic models",d:"Power BI models on Gold: constellation schemas, DAX measures and row-level security.",g:"One governed definition of each metric, delivered to the business every morning.",t:"Power BI, DAX, RLS, dimensional modelling",p:"Hexaware Technologies revenue reporting, Power BI data model"},
  {n:"ML",s:"features · MLflow",d:"Gold tables double as clean, point-in-time feature inputs for models.",g:"Features inherit the same contracts and lineage as reporting data.",t:"MLflow, SHAP, Python, Spark",p:"MSc Data Science, skills"},
  {n:"RAG",s:"hybrid retrieval",d:"Chunked documents served through lexical and vector search fused by reciprocal rank fusion, scoped by a trusted source allowlist.",g:"Answers cite their sources or abstain; recall, reciprocal rank and leakage checks run in CI.",t:"Embeddings, vector search, RRF, Azure OpenAI, LangChain",p:"RAG platform, CareSync assistant"}
 ];
@@ -762,7 +774,7 @@ const fails=[
  ["Pipeline crashes and restarts","Resumes from checkpointed offsets; results identical to an uninterrupted run.","Mobility, CDC"],
  ["Stale or out-of-order change event","Only newer events update a row; late events land in the correct event-time window.","CDC, Mobility"],
  ["Customer double-submits checkout","Idempotency key and row lock reject the duplicate; stock and orders stay correct.","E-Commerce CDC"],
- ["Duplicate and invalid source records","Deduplicated and quarantined before reporting: 100K duplicates and 10K invalid rows in production data.","Inference Labs"],
+ ["Duplicate and invalid source records","Deduplicated and quarantined before reporting: 100K duplicates and 10K invalid rows in production data.","Hexaware Technologies"],
  ["Query outside permitted sources","Allowlist filters retrieval; leakage checks run in CI.","RAG platform"],
  ["No supporting evidence for a question","The system abstains instead of generating an answer.","RAG platform"]
 ];
@@ -915,22 +927,22 @@ const tk=[
   u:"CareSync (Unity Catalog access, lineage, audit trails, managed identity)"},
  {id:"code-dq",t:"Data quality",c:"#0fa38c",lang:"PySpark",
   w:[["Contracts with actions","Each rule fails the run, quarantines the row or warns, so severity is explicit."],["Nothing silently dropped","Quarantined rows keep the rules they broke and the run that caught them."],["Reconcile before publish","Counts and totals must match source before Gold goes live."]],
-  u:"Inference Labs (1.11M records, 100K duplicates, 10K quarantined), CareSync (7 rule types)"},
+  u:"Hexaware Technologies (1.11M records, 100K duplicates, 10K quarantined), CareSync (7 rule types)"},
  {id:"code-mon",t:"Monitoring & logging",c:"#7b45e8",lang:"PySpark · Structured Streaming",
   w:[["Structured logs","One JSON line per event, ready for Log Analytics queries and dashboards."],["Late data is visible","numRowsDroppedByWatermark is logged and alerted, never silently lost."],["Freshness SLOs","Every Gold table has a lag budget, checked from the load audit."]],
   u:"Real-Time Mobility Analytics, E-Commerce CDC (monitoring, observability and AI triage)"},
  {id:"code-bf",t:"Backfill & backload",c:"#c46a2c",lang:"PySpark · Delta Lake",
   w:[["Idempotent by partition","replaceWhere overwrites one day at a time, so a rerun can never duplicate."],["Replay streams safely","A new checkpoint and explicit start offset, landing through idempotent MERGE."],["Atomic rollback","Delta time travel compares versions; RESTORE undoes a bad load in one step."]],
-  u:"CareSync (same run ID retries, watermark held), Inference Labs (runbooks)"},
+  u:"CareSync (same run ID retries, watermark held), Hexaware Technologies (runbooks)"},
  {id:"code-retry",t:"Retry & circuit breaker",c:"#ff4b3a",lang:"Python",
   w:[["Retry only the transient","Throttling, timeouts and write conflicts retry; bad data fails fast."],["Backoff with jitter","Exponential waits with randomness avoid retry storms."],["Fail safe, not silent","A tripped breaker holds the watermark and makes the run partial, never wrong."]],
   u:"CareSync (circuit breaker), E-Commerce CDC (8 failure scenarios)"},
  {id:"code-dd",t:"Deduplication",c:"#e3468a",lang:"PySpark",
   w:[["Latest version wins","row_number over event time and log sequence keeps one row per key."],["Bounded streaming state","dropDuplicatesWithinWatermark removes redeliveries without unbounded memory."],["Proved after every run","A zero-duplicates assertion fails the job if anything slips through."]],
-  u:"E-Commerce CDC, Real-Time Mobility Analytics, Inference Labs"},
+  u:"E-Commerce CDC, Real-Time Mobility Analytics, Hexaware Technologies"},
  {id:"code-perf",t:"Spark performance",c:"#f0a90f",lang:"PySpark",
   w:[["Plan first","Tuning starts from explain('formatted'), not guesswork."],["Prune, broadcast, salt","Partition filters, broadcast dimensions and salted hot keys tame skew."],["Layout for the query","OPTIMIZE and Z-ORDER co-locate the columns people filter on."]],
-  u:"Inference Labs (critical job about 2× faster, roughly half the runtime and compute)"}
+  u:"Hexaware Technologies (critical job about 2× faster, roughly half the runtime and compute)"}
 ];
 const hl=src=>esc(src).split('\n').map(l=>{
  const m=l.match(/^(.*?)(\s*(#|--)\s.*)$/);let code=m?m[1]:l,cm=m?m[2]:'';
