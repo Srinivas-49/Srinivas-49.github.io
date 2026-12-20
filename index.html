@@ -287,10 +287,10 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 </div></header>
 
 <section class="band figs" aria-label="Key results"><div class="wrap grid">
- <div><b>1.11M</b><span>order records validated before daily revenue reporting</span></div>
- <div><b>100K</b><span>duplicates caught, plus 10K invalid rows quarantined</span></div>
- <div><b>~2×</b><span>faster critical Spark job from execution-plan tuning</span></div>
- <div><b>500K</b><span>row MERGE replayed with zero rows rewritten</span></div>
+ <div><b>47%</b><span>faster daily 250–300 GB pipeline after moving to incremental CDC (90 → 48 min)</span></div>
+ <div><b>99%+</b><span>Power BI refreshes on time for 50+ stakeholders over 6 months</span></div>
+ <div><b>15+</b><span>feeds from 8+ sources onboarded through configuration only</span></div>
+ <div><b>1.33M</b><span>CDC events replayed in ShopStream with 0 rows changed</span></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -646,14 +646,16 @@ spark.sql("OPTIMIZE gold.fact_revenue ZORDER BY (customer_id, event_date)")</scr
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
  <h2 style="margin-bottom:24px">Experience</h2>
  <div class="job">
-  <div><h3>Associate Data Engineer<br>Hexaware Technologies</h3><p class="when">Jun 2023 – Aug 2024 · Full-time · Bengaluru, India</p></div>
+  <div><h3>Data Engineer (Associate)<br>Hexaware Technologies</h3><p class="when">Jun 2023 – Aug 2024 · Full-time · Bengaluru, India</p></div>
   <div>
-   <p>Delivered PySpark and SQL transformations across a Delta Lake medallion architecture on Azure Databricks, producing daily revenue reporting under a morning SLA.</p>
+   <p>Built and ran Azure Databricks lakehouse pipelines (Delta Lake, Azure Data Factory, Unity Catalog) feeding daily Power BI reporting for 50+ stakeholders.</p>
    <ul class="pts">
-    <li><b>Data quality at scale.</b> Validated 1.11M order records before they reached revenue reports, removing 100K duplicates (9.0%) and quarantining 10K invalid records (0.9%).</li>
-    <li><b>Trust and traceability.</b> Built schema validation, quarantine and source-to-target reconciliation so every rejected record traces back to its origin.</li>
-    <li><b>Performance.</b> Made a critical Spark job about 2× faster, roughly halving runtime and compute, through execution-plan analysis, broadcast joins, partitioning and Z-ORDER.</li>
-    <li><b>Operations and stakeholders.</b> Orchestrated pipelines with Azure Data Factory and Databricks Jobs, wrote failure runbooks, and turned analysts' reporting needs into dimensional models.</li>
+    <li><b>Performance.</b> Redesigned a daily 250–300 GB full-reload pipeline as incremental CDC with Delta Lake MERGE INTO, cutting end-to-end runtime by 47% (90 → 48 min) and lowering cluster compute cost.</li>
+    <li><b>Metadata-driven ingestion.</b> Built and extended a metadata-driven ADF framework with senior engineers, onboarding 15+ feeds from 8+ sources (on-premises SQL Server via SHIR, Azure SQL, REST APIs, partner files) using configuration only.</li>
+    <li><b>Modelling and reliability.</b> Modelled Gold-layer star schema tables (facts, SCD2 dimensions) used by 50+ stakeholders across 3 teams, and kept Power BI refreshes 99%+ on time over 6 months by tuning skewed Spark jobs (salting, partitioning, broadcast joins, Z-ORDER).</li>
+    <li><b>Production support.</b> Shared production support for daily loads, tracing failures to root cause and adding alerting, idempotent re-runs and Great Expectations gates that stopped bad records from reaching reports.</li>
+    <li><b>Governance.</b> Contributed to Unity Catalog governance: PII masking via dynamic views, group-based RBAC and lineage for audits.</li>
+    <li><b>CI/CD.</b> Refactored ad-hoc notebooks into unit-tested PySpark packages released through Azure DevOps CI/CD, helping standardise releases for 30+ production tables with zero deployment-related SLA breaches.</li>
    </ul>
    <div class="chips"><span>Azure Databricks</span><span>PySpark</span><span>Spark SQL</span><span>Delta Lake</span><span>Azure Data Factory</span><span>SQL</span></div>
   </div>
@@ -663,9 +665,9 @@ spark.sql("OPTIMIZE gold.fact_revenue ZORDER BY (customer_id, event_date)")</scr
   <div>
    <p>Joined the same Azure data engineering project as an intern and was converted to a full-time Associate Data Engineer role in June 2023.</p>
    <ul class="pts">
-    <li>Assisted with ingestion and transformation tasks in Azure Data Factory and Databricks under mentorship; wrote SQL queries and basic data checks to support pipeline development.</li>
-    <li>Automated small enhancements (logging, validations, documentation) to reduce manual effort and improve development efficiency.</li>
-    <li>Applied best practices such as version control (Git) and coding standards while delivering assigned modules to production readiness.</li>
+    <li>Under senior guidance, built PySpark and Spark SQL ingestion of SQL Server and partner-file sources into Bronze/Silver Delta tables, with schema mapping, schema-drift handling and null/duplicate checks.</li>
+    <li>Automated manual Excel reporting through reusable SQL transformation views and Power BI reports on a star schema.</li>
+    <li>Monitored daily ADF pipelines, fixed routine failures, wrote Git-versioned runbooks in Azure DevOps and checked source-to-report lineage, earning a full-time return offer.</li>
    </ul>
    <div class="chips"><span>Azure Data Factory</span><span>Azure Databricks</span><span>SQL</span><span>Git</span></div>
   </div>
@@ -684,7 +686,9 @@ spark.sql("OPTIMIZE gold.fact_revenue ZORDER BY (customer_id, event_date)")</scr
 
 <section class="band" style="padding-top:0"><div class="wrap two">
  <div><h2 style="margin-bottom:18px">Certifications</h2><ul class="list">
-  <li>Databricks Certified Associate Developer for Apache Spark <span>Databricks</span></li>
+  <li>Microsoft Certified: Azure Databricks Data Engineer Associate (DP-750) <span>Microsoft · 2026</span></li>
+  <li>Databricks Certified Associate Developer for Apache Spark <span>Databricks · 2025</span></li>
+  <li>AWS Certified Data Engineer – Associate <span>AWS · 2026</span></li>
   <li>Microsoft Certified: Azure AI Engineer Associate (AI-102) <span>Microsoft</span></li>
   <li>IBM Data Science Professional Certificate <span>IBM</span></li></ul></div>
  <div><h2 style="margin-bottom:18px">Education</h2><ul class="list">
@@ -774,7 +778,7 @@ const fails=[
  ["Pipeline crashes and restarts","Resumes from checkpointed offsets; results identical to an uninterrupted run.","Mobility, CDC"],
  ["Stale or out-of-order change event","Only newer events update a row; late events land in the correct event-time window.","CDC, Mobility"],
  ["Customer double-submits checkout","Idempotency key and row lock reject the duplicate; stock and orders stay correct.","E-Commerce CDC"],
- ["Duplicate and invalid source records","Deduplicated and quarantined before reporting: 100K duplicates and 10K invalid rows in production data.","Hexaware Technologies"],
+ ["Duplicate and invalid source records","Null, duplicate and schema checks plus Great Expectations gates stopped bad records before they reached reports.","Hexaware Technologies"],
  ["Query outside permitted sources","Allowlist filters retrieval; leakage checks run in CI.","RAG platform"],
  ["No supporting evidence for a question","The system abstains instead of generating an answer.","RAG platform"]
 ];
@@ -927,7 +931,7 @@ const tk=[
   u:"CareSync (Unity Catalog access, lineage, audit trails, managed identity)"},
  {id:"code-dq",t:"Data quality",c:"#0fa38c",lang:"PySpark",
   w:[["Contracts with actions","Each rule fails the run, quarantines the row or warns, so severity is explicit."],["Nothing silently dropped","Quarantined rows keep the rules they broke and the run that caught them."],["Reconcile before publish","Counts and totals must match source before Gold goes live."]],
-  u:"Hexaware Technologies (1.11M records, 100K duplicates, 10K quarantined), CareSync (7 rule types)"},
+  u:"Hexaware Technologies (Great Expectations gates and source-to-report lineage checks), CareSync (21 rules across 7 rule types)"},
  {id:"code-mon",t:"Monitoring & logging",c:"#7b45e8",lang:"PySpark · Structured Streaming",
   w:[["Structured logs","One JSON line per event, ready for Log Analytics queries and dashboards."],["Late data is visible","numRowsDroppedByWatermark is logged and alerted, never silently lost."],["Freshness SLOs","Every Gold table has a lag budget, checked from the load audit."]],
   u:"Real-Time Mobility Analytics, E-Commerce CDC (monitoring, observability and AI triage)"},
@@ -942,7 +946,7 @@ const tk=[
   u:"E-Commerce CDC, Real-Time Mobility Analytics, Hexaware Technologies"},
  {id:"code-perf",t:"Spark performance",c:"#f0a90f",lang:"PySpark",
   w:[["Plan first","Tuning starts from explain('formatted'), not guesswork."],["Prune, broadcast, salt","Partition filters, broadcast dimensions and salted hot keys tame skew."],["Layout for the query","OPTIMIZE and Z-ORDER co-locate the columns people filter on."]],
-  u:"Hexaware Technologies (critical job about 2× faster, roughly half the runtime and compute)"}
+  u:"Hexaware Technologies (250–300 GB/day pipeline 47% faster, 90 → 48 min; 99%+ refreshes on time)"}
 ];
 const hl=src=>esc(src).split('\n').map(l=>{
  const m=l.match(/^(.*?)(\s*(#|--)\s.*)$/);let code=m?m[1]:l,cm=m?m[2]:'';
