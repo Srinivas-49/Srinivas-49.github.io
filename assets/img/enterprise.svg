@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 665" width="1500" height="665" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter></defs>
+<rect width="1500" height="665" fill="#ffffff"/>
+<text x="40" y="62" font-size="34" font-weight="800" fill="#0f172a">Enterprise Lakehouse</text>
+<text x="444" y="62" font-size="18" fill="#64748b">tested reference pipeline + Azure Databricks medallion notebooks</text>
+<text x="40.0" y="130" font-size="13" font-weight="700" letter-spacing="1.2" fill="#2563eb">SOURCES</text>
+<text x="406.5" y="130" font-size="13" font-weight="700" letter-spacing="1.2" fill="#0891b2">INGEST &amp; VALIDATE</text>
+<text x="773.0" y="130" font-size="13" font-weight="700" letter-spacing="1.2" fill="#475569">SILVER</text>
+<text x="1139.5" y="130" font-size="13" font-weight="700" letter-spacing="1.2" fill="#ca8a04">GOLD</text>
+<path d="M360.5,201.0 C382.5,201.0 382.5,257.0 404.5,257.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M360.5,313.0 C382.5,313.0 382.5,257.0 404.5,257.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M360.5,425.0 C382.5,425.0 382.5,257.0 404.5,257.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M727.0,257.0 C749.0,257.0 749.0,313.0 771.0,313.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1093.5,313.0 C1115.5,313.0 1115.5,201.0 1137.5,201.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1093.5,313.0 C1115.5,313.0 1115.5,313.0 1137.5,313.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1093.5,313.0 C1115.5,313.0 1115.5,425.0 1137.5,425.0" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="40.0" y="154.0" width="320.5" height="94.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
+<rect x="40.0" y="154.0" width="5" height="94.0" rx="2" fill="#2563eb"/>
+<text x="58.0" y="184.0" font-size="16.5" font-weight="700" fill="#0f172a">Orders</text>
+<text x="58.0" y="208.0" font-size="13.5" fill="#475569">CSV batch files</text>
+<text x="58.0" y="227.0" font-size="13.5" fill="#475569">HTTPS REST landing adapter</text>
+<rect x="40.0" y="266.0" width="320.5" height="94.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
+<rect x="40.0" y="266.0" width="5" height="94.0" rx="2" fill="#2563eb"/>
+<text x="58.0" y="296.0" font-size="16.5" font-weight="700" fill="#0f172a">Customers + payments</text>
+<text x="58.0" y="320.0" font-size="13.5" fill="#475569">synthetic feeds with</text>
+<text x="58.0" y="339.0" font-size="13.5" fill="#475569">versioned manifest</text>
+<rect x="40.0" y="378.0" width="320.5" height="94.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
+<rect x="40.0" y="378.0" width="5" height="94.0" rx="2" fill="#2563eb"/>
+<text x="58.0" y="408.0" font-size="16.5" font-weight="700" fill="#0f172a">NYC Open Data + weather</text>
+<text x="58.0" y="432.0" font-size="13.5" fill="#475569">311 requests (Socrata API)</text>
+<text x="58.0" y="451.0" font-size="13.5" fill="#475569">Open-Meteo archive</text>
+<rect x="406.5" y="200.5" width="320.5" height="113.0" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2" filter="url(#sh)"/>
+<rect x="406.5" y="200.5" width="5" height="113.0" rx="2" fill="#0891b2"/>
+<text x="424.5" y="230.5" font-size="16.5" font-weight="700" fill="#0f172a">Landing + contract</text>
+<text x="424.5" y="254.5" font-size="13.5" fill="#475569">required fields, ISO dates,</text>
+<text x="424.5" y="273.5" font-size="13.5" fill="#475569">positive 2-dp amounts, status enum</text>
+<text x="424.5" y="292.5" font-size="13.5" fill="#475569">checksummed JSONL pages</text>
+<rect x="406.5" y="331.5" width="320.5" height="94.0" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2" filter="url(#sh)"/>
+<rect x="406.5" y="331.5" width="5" height="94.0" rx="2" fill="#0891b2"/>
+<text x="424.5" y="361.5" font-size="16.5" font-weight="700" fill="#0f172a">Quarantine</text>
+<text x="424.5" y="385.5" font-size="13.5" fill="#475569">invalid rows kept with</text>
+<text x="424.5" y="404.5" font-size="13.5" fill="#475569">source fields + reason</text>
+<rect x="773.0" y="256.5" width="320.5" height="113.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" filter="url(#sh)"/>
+<rect x="773.0" y="256.5" width="5" height="113.0" rx="2" fill="#475569"/>
+<text x="791.0" y="286.5" font-size="16.5" font-weight="700" fill="#0f172a">Deduplicated entities</text>
+<text x="791.0" y="310.5" font-size="13.5" fill="#475569">first valid row per order_id</text>
+<text x="791.0" y="329.5" font-size="13.5" fill="#475569">MERGE by stable request ID</text>
+<text x="791.0" y="348.5" font-size="13.5" fill="#475569">Decimal money as integer pence</text>
+<rect x="1139.5" y="154.0" width="320.5" height="94.0" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2" filter="url(#sh)"/>
+<rect x="1139.5" y="154.0" width="5" height="94.0" rx="2" fill="#ca8a04"/>
+<text x="1157.5" y="184.0" font-size="16.5" font-weight="700" fill="#0f172a">Daily paid revenue</text>
+<text x="1157.5" y="208.0" font-size="13.5" fill="#475569">gold_daily_revenue</text>
+<text x="1157.5" y="227.0" font-size="13.5" fill="#475569">customer-segment revenue</text>
+<rect x="1139.5" y="266.0" width="320.5" height="94.0" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2" filter="url(#sh)"/>
+<rect x="1139.5" y="266.0" width="5" height="94.0" rx="2" fill="#ca8a04"/>
+<text x="1157.5" y="296.0" font-size="16.5" font-weight="700" fill="#0f172a">Payment reconciliation</text>
+<text x="1157.5" y="320.0" font-size="13.5" fill="#475569">rejects orphan keys, unmatched</text>
+<text x="1157.5" y="339.0" font-size="13.5" fill="#475569">payments, totals that don't tie</text>
+<rect x="1139.5" y="378.0" width="320.5" height="94.0" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2" filter="url(#sh)"/>
+<rect x="1139.5" y="378.0" width="5" height="94.0" rx="2" fill="#ca8a04"/>
+<text x="1157.5" y="408.0" font-size="16.5" font-weight="700" fill="#0f172a">311 operational KPIs</text>
+<text x="1157.5" y="432.0" font-size="13.5" fill="#475569">daily by agency, borough,</text>
+<text x="1157.5" y="451.0" font-size="13.5" fill="#475569">problem category</text>
+<rect x="40.0" y="512.0" width="457.3" height="113.0" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" filter="url(#sh)"/>
+<rect x="40.0" y="512.0" width="5" height="113.0" rx="2" fill="#dc2626"/>
+<text x="58.0" y="542.0" font-size="16.5" font-weight="700" fill="#0f172a">Verification</text>
+<text x="58.0" y="566.0" font-size="13.5" fill="#475569">28 pytest tests in GitHub Actions CI</text>
+<text x="58.0" y="585.0" font-size="13.5" fill="#475569">1.11M-row local benchmark: 100K dupes removed,</text>
+<text x="58.0" y="604.0" font-size="13.5" fill="#475569">10K malformed rows quarantined, totals reconcile</text>
+<rect x="521.3" y="512.0" width="457.3" height="113.0" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#sh)"/>
+<rect x="521.3" y="512.0" width="5" height="113.0" rx="2" fill="#059669"/>
+<text x="539.3" y="542.0" font-size="16.5" font-weight="700" fill="#0f172a">Azure foundation (IaC)</text>
+<text x="539.3" y="566.0" font-size="13.5" fill="#475569">Bicep: ADLS Gen2, Data Factory, Key Vault</text>
+<text x="539.3" y="585.0" font-size="13.5" fill="#475569">Databricks Asset Bundle job definition</text>
+<text x="539.3" y="604.0" font-size="13.5" fill="#475569">Unity Catalog tags + governance SQL</text>
+<rect x="1002.7" y="512.0" width="457.3" height="113.0" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#sh)"/>
+<rect x="1002.7" y="512.0" width="5" height="113.0" rx="2" fill="#7c3aed"/>
+<text x="1020.7" y="542.0" font-size="16.5" font-weight="700" fill="#0f172a">Delivery</text>
+<text x="1020.7" y="566.0" font-size="13.5" fill="#475569">GitHub Actions + Azure DevOps pipeline</text>
+<text x="1020.7" y="585.0" font-size="13.5" fill="#475569">IaC lint check, public-source smoke test</text>
+<text x="1020.7" y="604.0" font-size="13.5" fill="#475569">run_metrics.json evidence artifacts</text>
+</svg>
