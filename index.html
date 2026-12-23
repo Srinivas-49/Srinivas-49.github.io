@@ -136,8 +136,12 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-wei
 .plinks{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
 .plinks .btn{padding:9px 14px;font-size:13.5px}
 .proj.hide{display:none}
-.proj.more{grid-column:span 2}
-.morelinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bul{list-style:none;display:grid;gap:7px;margin:2px 0}
+.bul li{position:relative;padding-left:18px;color:#cbd5e1;font-size:14px}
+.bul li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--amb)}
+.bul b{color:#fff}
+.proj.more{grid-column:auto}
+.morelinks{display:grid;grid-template-columns:1fr;gap:10px}
 @media (max-width:1000px){.proj.more{grid-column:auto}.morelinks{grid-template-columns:1fr}}
 
 .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -341,6 +345,7 @@ footer a:hover{color:var(--tx)}
       <button class="chipbtn on" data-f="all">All</button>
       <button class="chipbtn" data-f="stream">Streaming &amp; CDC</button>
       <button class="chipbtn" data-f="batch">Batch &amp; metadata-driven</button>
+      <button class="chipbtn" data-f="bi">BI &amp; data modelling</button>
       <button class="chipbtn" data-f="ai">GenAI &amp; RAG</button>
     </div>
     <div class="projects" id="plist">
@@ -358,6 +363,28 @@ footer a:hover{color:var(--tx)}
           </div>
           <div class="stack"><span>Azure Databricks</span><span>Lakeflow</span><span>Kafka</span><span>Event Hubs</span><span>Debezium</span><span>Delta Lake</span><span>Unity Catalog</span><span>Asset Bundles</span></div>
           <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/ShopStream-Real-Time-E-Commerce-CDC-Lakehouse-on-Azure-Databricks" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/ShopStream-Real-Time-E-Commerce-CDC-Lakehouse-on-Azure-Databricks/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a><a class="btn" href="lab.html#cases">Interactive notes</a></div>
+        </div>
+      </article>
+
+      <article class="proj feat rv" data-k="bi batch">
+        <div class="shot" data-full="assets/img/powerbi-model.png" data-cap="Power BI model view: constellation schema with 6 fact tables, 6 conformed dimensions, RLS and a measures table"><img src="assets/img/powerbi-model.png" alt="Power BI semantic model diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
+        <div class="pbody">
+          <span class="ptag">Featured · Power BI data modelling</span>
+          <h3>Power BI Sales Semantic Model</h3>
+          <p>21 disconnected Excel sheets (orders split by year, invoices, payments, shipments, inventory, campaigns, targets) turned into one analysis-ready <b>constellation schema</b> in Power BI, with conformed dimensions, DAX measures and region-based row-level security.</p>
+          <div class="kpis">
+            <div class="kpi"><b>21 → 14</b><small>raw sheets modelled into clean tables</small></div>
+            <div class="kpi"><b>6 + 6</b><small>fact tables sharing 6 conformed dimensions</small></div>
+            <div class="kpi"><b>RLS</b><small>users see only their own region</small></div>
+          </div>
+          <ul class="bul">
+            <li><b>Role-playing geography:</b> bill-to and ship-to cities both join <code>dim_geo</code>, one active and one activated in DAX</li>
+            <li><b>Bridge table</b> resolves the campaign ↔ product many-to-many for promotion analysis</li>
+            <li><b>Order lifecycle fact:</b> order → invoice → payment → shipment dates in one grain</li>
+            <li>Power Query ETL, surrogate keys, actual vs target, and a dedicated measures table</li>
+          </ul>
+          <div class="stack"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Star / constellation schema</span><span>Row-level security</span><span>Excel</span></div>
+          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/powerbi-sales-data-model" target="_blank" rel="noopener">View project</a><button class="btn" type="button" data-open="assets/img/powerbi-model.png" data-cap="Power BI model view">Open model diagram</button></div>
         </div>
       </article>
 
@@ -392,23 +419,6 @@ footer a:hover{color:var(--tx)}
           <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a><a class="btn" href="lab.html#labs">Try the lab</a></div>
         </div>
       </article>
-
-      <article class="proj rv" data-k="stream batch">
-        <div class="shot" data-full="assets/img/sd-lakeflow.svg" data-cap="Lakeflow medallion ETL: system design"><img src="assets/img/sd-lakeflow.svg" alt="Lakeflow system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
-        <div class="pbody">
-          <span class="ptag">Event-driven · Lakeflow / DLT</span>
-          <h3>Lakeflow Medallion ETL</h3>
-          <p>Auto Loader, append flows, data quality expectations and SCD1/SCD2 with <code>apply_changes</code>. A Databricks Workflows file-arrival trigger runs the pipeline as soon as a file lands.</p>
-          <div class="kpis">
-            <div class="kpi"><b>11</b><small>tables, all green</small></div>
-            <div class="kpi"><b>1m 43s</b><small>run, launched by file arrival</small></div>
-            <div class="kpi"><b>7.5M</b><small>records in joined Silver</small></div>
-          </div>
-          <div class="stack"><span>Lakeflow</span><span>Auto Loader</span><span>Streaming tables</span><span>SCD2</span><span>Workflows</span></div>
-          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/databricks-lakeflow-medallion-etl" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/databricks-lakeflow-medallion-etl/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a><button class="btn" type="button" data-open="assets/img/lakeflow-run.png" data-cap="Pipeline graph from the Databricks workspace: 11 tables, 1 min 43 s">Databricks run</button></div>
-        </div>
-      </article>
-
       <article class="proj rv" data-k="batch">
         <div class="shot" data-full="assets/img/sd-enterprise.svg" data-cap="Enterprise lakehouse: system design"><img src="assets/img/sd-enterprise.svg" alt="Enterprise lakehouse system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
         <div class="pbody">
@@ -434,7 +444,6 @@ footer a:hover{color:var(--tx)}
             <a class="btn" style="justify-content:space-between" href="https://github.com/Srinivas-49/Spotify-End_to_End-Azure-Data-Engineering" target="_blank" rel="noopener">Spotify: end-to-end Azure data engineering <span>↗</span></a>
             <a class="btn" style="justify-content:space-between" href="https://github.com/Srinivas-49/uber_-streaming_project_azure" target="_blank" rel="noopener">Uber: streaming on Azure <span>↗</span></a>
             <a class="btn" style="justify-content:space-between" href="https://github.com/Srinivas-49/sql-data-warehouse-project" target="_blank" rel="noopener">SQL data warehouse (star schema) <span>↗</span></a>
-            <a class="btn" style="justify-content:space-between" href="https://github.com/Srinivas-49/powerbi-sales-data-model" target="_blank" rel="noopener">Power BI sales data model <span>↗</span></a>
             <a class="btn" style="justify-content:space-between" href="https://github.com/Srinivas-49?tab=repositories" target="_blank" rel="noopener">All repositories <span>↗</span></a>
           </div>
         </div>
