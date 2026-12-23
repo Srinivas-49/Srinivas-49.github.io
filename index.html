@@ -140,6 +140,14 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-wei
 .morelinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:1000px){.proj.more{grid-column:auto}.morelinks{grid-template-columns:1fr}}
 
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dcard{position:relative;padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:.3s;overflow:hidden}
+.dcard:hover{border-color:rgba(129,140,248,.45);transform:translateY(-3px)}
+.dcard .dn{font-family:var(--mono);font-size:12px;color:var(--vio);letter-spacing:.1em}
+.dcard h4{font-size:17px;margin:8px 0 8px;letter-spacing:-.01em}
+.dcard p{color:var(--mu);font-size:14.5px}
+@media (max-width:1000px){.dgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.dgrid{grid-template-columns:1fr}}
 /* lab teaser */
 .lab{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:36px;border-radius:24px;border:1px solid var(--line2);
   background:radial-gradient(600px 300px at 0% 0%,rgba(56,189,248,.12),transparent 70%),radial-gradient(600px 300px at 100% 100%,rgba(192,132,252,.14),transparent 70%),var(--card)}
@@ -241,7 +249,7 @@ footer a:hover{color:var(--tx)}
 <nav aria-label="Main">
   <a href="#top" class="brand"><span class="mono">SM</span><span>Srinivasa Reddy Medagam</span></a>
   <div class="links" id="links">
-    <a href="#impact">Impact</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+    <a href="#impact">Impact</a><a href="#projects">Projects</a><a href="#design">System design</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <a class="btn pri navcv" href="assets/cv/SrinivasaReddy_Medagam_DataEngineer_Azure.pdf" target="_blank" rel="noopener" download>
@@ -328,7 +336,7 @@ footer a:hover{color:var(--tx)}
 
 <section id="projects">
   <div class="wrap">
-    <div class="shead rv"><div class="eyebrow">// selected work</div><h2>Projects built like production systems</h2><p class="sub">Each one has an architecture, tests in CI and numbers you can reproduce. Click any diagram to enlarge it.</p></div>
+    <div class="shead rv"><div class="eyebrow">// selected work</div><h2>Projects built like production systems</h2><p class="sub">Each one ships with a full system design (SLOs, capacity plan, consistency model, failure-mode analysis, threat model and scaling roadmap), tests in CI, and numbers you can reproduce. Click any diagram to enlarge it.</p></div>
     <div class="filters rv" role="tablist" aria-label="Filter projects">
       <button class="chipbtn on" data-f="all">All</button>
       <button class="chipbtn" data-f="stream">Streaming &amp; CDC</button>
@@ -338,7 +346,7 @@ footer a:hover{color:var(--tx)}
     <div class="projects" id="plist">
 
       <article class="proj feat rv" data-k="stream batch">
-        <div class="shot" data-full="assets/img/shopstream.png" data-cap="ShopStream: reference architecture"><img src="assets/img/shopstream.png" alt="ShopStream architecture diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
+        <div class="shot" data-full="assets/img/sd-shopstream.svg" data-cap="ShopStream: system design"><img src="assets/img/sd-shopstream.svg" alt="ShopStream system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
         <div class="pbody">
           <span class="ptag">Flagship · real-time CDC lakehouse</span>
           <h3>ShopStream: Real-Time E-Commerce CDC Lakehouse</h3>
@@ -349,12 +357,12 @@ footer a:hover{color:var(--tx)}
             <div class="kpi"><b>0 rows</b><small>changed when 1.33M events replayed</small></div>
           </div>
           <div class="stack"><span>Azure Databricks</span><span>Lakeflow</span><span>Kafka</span><span>Event Hubs</span><span>Debezium</span><span>Delta Lake</span><span>Unity Catalog</span><span>Asset Bundles</span></div>
-          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/ShopStream-Real-Time-E-Commerce-CDC-Lakehouse-on-Azure-Databricks" target="_blank" rel="noopener">View code</a><a class="btn" href="lab.html#cases" >Design notes</a></div>
+          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/ShopStream-Real-Time-E-Commerce-CDC-Lakehouse-on-Azure-Databricks" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/ShopStream-Real-Time-E-Commerce-CDC-Lakehouse-on-Azure-Databricks/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a><a class="btn" href="lab.html#cases">Interactive notes</a></div>
         </div>
       </article>
 
       <article class="proj rv" data-k="batch ai">
-        <div class="shot" data-full="assets/img/caresync.svg" data-cap="CareSync: metadata-driven lakehouse"><img src="assets/img/caresync.svg" alt="CareSync architecture diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
+        <div class="shot" data-full="assets/img/sd-caresync.svg" data-cap="CareSync: system design"><img src="assets/img/sd-caresync.svg" alt="CareSync system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
         <div class="pbody">
           <span class="ptag">Metadata-driven ETL framework</span>
           <h3>CareSync: Metadata-Driven Lakehouse</h3>
@@ -365,12 +373,12 @@ footer a:hover{color:var(--tx)}
             <div class="kpi"><b>85</b><small>automated tests in CI</small></div>
           </div>
           <div class="stack"><span>Azure Data Factory</span><span>Databricks</span><span>PySpark</span><span>SCD2</span><span>Unity Catalog</span><span>Azure OpenAI</span></div>
-          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/caresync-metadata-driven-lakehouse" target="_blank" rel="noopener">View code</a></div>
+          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/caresync-metadata-driven-lakehouse" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/caresync-metadata-driven-lakehouse/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a></div>
         </div>
       </article>
 
       <article class="proj rv" data-k="ai">
-        <div class="shot" data-full="assets/img/rag.svg" data-cap="Metadata-driven retrieval platform"><img src="assets/img/rag.svg" alt="Retrieval platform architecture diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
+        <div class="shot" data-full="assets/img/sd-rag.svg" data-cap="Retrieval platform: system design (ingest path + query path)"><img src="assets/img/sd-rag.svg" alt="Retrieval platform system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
         <div class="pbody">
           <span class="ptag">GenAI · retrieval-augmented generation</span>
           <h3>Metadata-Driven Retrieval Platform</h3>
@@ -381,12 +389,12 @@ footer a:hover{color:var(--tx)}
             <div class="kpi"><b>31</b><small>tests; evaluation JSON from CI</small></div>
           </div>
           <div class="stack"><span>Delta Lake</span><span>Embeddings</span><span>Vector search</span><span>RRF</span><span>Azure AI Search</span><span>pytest</span></div>
-          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform" target="_blank" rel="noopener">View code</a><a class="btn" href="lab.html#labs">Try the retrieval lab</a></div>
+          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a><a class="btn" href="lab.html#labs">Try the lab</a></div>
         </div>
       </article>
 
       <article class="proj rv" data-k="stream batch">
-        <div class="shot" data-full="assets/img/lakeflow-run.png" data-cap="Lakeflow pipeline graph from the Databricks workspace: 11 tables, 1 min 43 s"><img src="assets/img/lakeflow-run.png" alt="Databricks Lakeflow pipeline graph screenshot" loading="lazy"><span class="zoom">Click to enlarge</span></div>
+        <div class="shot" data-full="assets/img/sd-lakeflow.svg" data-cap="Lakeflow medallion ETL: system design"><img src="assets/img/sd-lakeflow.svg" alt="Lakeflow system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
         <div class="pbody">
           <span class="ptag">Event-driven · Lakeflow / DLT</span>
           <h3>Lakeflow Medallion ETL</h3>
@@ -397,12 +405,12 @@ footer a:hover{color:var(--tx)}
             <div class="kpi"><b>7.5M</b><small>records in joined Silver</small></div>
           </div>
           <div class="stack"><span>Lakeflow</span><span>Auto Loader</span><span>Streaming tables</span><span>SCD2</span><span>Workflows</span></div>
-          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/databricks-lakeflow-medallion-etl" target="_blank" rel="noopener">View code</a><button class="btn" type="button" data-open="assets/img/lakeflow.svg" data-cap="Lakeflow medallion ETL: architecture">Architecture</button></div>
+          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/databricks-lakeflow-medallion-etl" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/databricks-lakeflow-medallion-etl/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a><button class="btn" type="button" data-open="assets/img/lakeflow-run.png" data-cap="Pipeline graph from the Databricks workspace: 11 tables, 1 min 43 s">Databricks run</button></div>
         </div>
       </article>
 
       <article class="proj rv" data-k="batch">
-        <div class="shot" data-full="assets/img/enterprise.svg" data-cap="Enterprise lakehouse: contracts, quarantine, reconciliation"><img src="assets/img/enterprise.svg" alt="Enterprise lakehouse architecture diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
+        <div class="shot" data-full="assets/img/sd-enterprise.svg" data-cap="Enterprise lakehouse: system design"><img src="assets/img/sd-enterprise.svg" alt="Enterprise lakehouse system design diagram" loading="lazy"><span class="zoom">Click to enlarge</span></div>
         <div class="pbody">
           <span class="ptag">Data contracts · reconciliation</span>
           <h3>Enterprise Azure Databricks Lakehouse</h3>
@@ -413,7 +421,7 @@ footer a:hover{color:var(--tx)}
             <div class="kpi"><b>28</b><small>tests incl. tampered payments</small></div>
           </div>
           <div class="stack"><span>PySpark</span><span>Delta MERGE</span><span>Bicep</span><span>ADLS Gen2</span><span>Azure DevOps</span><span>NYC Open Data</span></div>
-          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/enterprise-azure-databricks-lakehouse" target="_blank" rel="noopener">View code</a></div>
+          <div class="plinks"><a class="btn pri" href="https://github.com/Srinivas-49/enterprise-azure-databricks-lakehouse" target="_blank" rel="noopener">View code</a><a class="btn" href="https://github.com/Srinivas-49/enterprise-azure-databricks-lakehouse/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">System design doc</a></div>
         </div>
       </article>
 
@@ -431,6 +439,25 @@ footer a:hover{color:var(--tx)}
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap">
+    <div class="shead rv"><div class="eyebrow">// how I design systems</div><h2>Every project ships with a design doc</h2><p class="sub">The questions a staff engineer or architect asks before anything goes to production, answered in writing for each project.</p></div>
+    <div class="dgrid">
+      <div class="dcard rv"><span class="dn">01</span><h4>Requirements &amp; SLOs</h4><p>Freshness, correctness and recoverability written down as SLIs with targets, and the mechanism that measures each one.</p></div>
+      <div class="dcard rv"><span class="dn">02</span><h4>Capacity planning</h4><p>Back-of-envelope sizing (events/s, GB/day, vector storage) against measured throughput, so the headroom is explicit.</p></div>
+      <div class="dcard rv"><span class="dn">03</span><h4>Consistency model</h4><p>At-least-once transport with exactly-once results: sequence-guarded MERGE, snapshot isolation, atomic publishing.</p></div>
+      <div class="dcard rv"><span class="dn">04</span><h4>Failure-mode analysis</h4><p>Each failure with its blast radius, detection time, recovery path and data-loss impact: connector loss, poison messages, bad deploys.</p></div>
+      <div class="dcard rv"><span class="dn">05</span><h4>Security &amp; threat model</h4><p>STRIDE across identity, data and compute: OIDC instead of tokens, Unity Catalog masks, managed identity, cost guardrails.</p></div>
+      <div class="dcard rv"><span class="dn">06</span><h4>Scaling roadmap &amp; trade-offs</h4><p>What changes at 10× and 100×, what never changes, and the alternatives considered for each key decision.</p></div>
+    </div>
+    <div class="ctas rv" style="margin-top:26px">
+      <a class="btn pri" href="https://github.com/Srinivas-49/ShopStream-Real-Time-E-Commerce-CDC-Lakehouse-on-Azure-Databricks/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">Read the ShopStream design doc</a>
+      <a class="btn" href="https://github.com/Srinivas-49/caresync-metadata-driven-lakehouse/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">CareSync design doc</a>
+      <a class="btn" href="https://github.com/Srinivas-49/metadata-driven-ai-streaming-platform/blob/HEAD/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">RAG platform design doc</a>
     </div>
   </div>
 </section>
